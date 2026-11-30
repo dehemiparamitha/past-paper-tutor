@@ -109,8 +109,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const openAuthModal = () => setIsAuthModalOpen(true)
   const closeAuthModal = () => setIsAuthModalOpen(false)
 
-  // A new user needs onboarding if they are logged in but haven't completed it
-  const needsOnboarding = !!user && !user.onboarding_completed
+  // A new student needs onboarding if they are logged in but haven't completed it (admins bypass onboarding)
+  const needsOnboarding = !!user && !user.is_admin && !user.onboarding_completed
 
   return (
     <AuthContext.Provider

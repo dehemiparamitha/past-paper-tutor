@@ -345,16 +345,16 @@ class UserService:
     def seed_admin_user(
         self,
         email: str = "admin@paperwise.lk",
-        password: str = "Admin@12345",
+        password: str = "admin1234",
         full_name: str = "System Administrator",
     ) -> User:
         """Seeds an initial administrator account if one does not exist."""
         existing = self.repo.get_by_email(email)
         if existing:
-            if not existing.is_admin:
-                existing.is_admin = True
-                self.db.commit()
-                self.db.refresh(existing)
+            existing.is_admin = True
+            existing.hashed_password = self.hash_password(password)
+            self.db.commit()
+            self.db.refresh(existing)
             return existing
 
         hashed_pwd = self.hash_password(password)
