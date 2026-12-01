@@ -153,6 +153,8 @@ export function AuthPage({ initialTab = 'login', onBack, onComplete, onModeChang
         const loggedUser = await loginWithGoogle(tokenResponse.access_token || '')
         if (onComplete) {
           onComplete(loggedUser)
+        } else if (loggedUser.is_admin) {
+          navigate('/admin/documents')
         } else {
           navigate(loggedUser.onboarding_completed ? '/chat' : '/onboarding')
         }
