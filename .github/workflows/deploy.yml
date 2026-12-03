@@ -58,17 +58,23 @@ jobs:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
+          script_stop: true
           script: |
+            set -e
             TARGET="${{ secrets.TARGET_DIR }}"
             if [ -z "$TARGET" ]; then
-              TARGET="~/past-paper-tutor"
+              TARGET="$HOME/past-paper-tutor"
             fi
-            
+            # Expand leading ~ if TARGET_DIR secret starts with ~/
+            TARGET="${TARGET/#\~/$HOME}"
+
             cd "$TARGET"
             echo "Current directory: $(pwd)"
 
-            echo "Pulling latest code from GitHub..."
-            git pull
+            echo "Pulling latest code from GitHub (${{ github.ref_name }})..."
+            git fetch origin "${{ github.ref_name }}"
+            git checkout "${{ github.ref_name }}"
+            git pull origin "${{ github.ref_name }}"
 
             echo "Rebuilding and updating backend & frontend services..."
             docker compose up -d --build backend frontend
