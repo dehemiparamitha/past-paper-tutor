@@ -37,8 +37,9 @@ def on_startup():
         from app.services.user_service import UserService
         with SessionLocal() as db:
             service = UserService(db)
-            service.seed_admin_user()
-            print("✓ Default admin account verified (admin@paperwise.lk).")
+            service.seed_admin_user(email="admin@paperwise.lk")
+            service.seed_admin_user(email="admin@paperwise.com")
+            print("✓ Default admin accounts verified (admin@paperwise.lk, admin@paperwise.com).")
     except Exception as e:
         print(f"! Admin auto-seed note: {e}")
 

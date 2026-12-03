@@ -1,5 +1,5 @@
 from typing import Generator
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker, Session
 from app.config.settings import settings
 from app.database.base import Base
@@ -35,5 +35,15 @@ def get_db() -> Generator[Session, None, None]:
         db.close()
 
 def init_db() -> None:
-    """Create all database tables defined in metadata."""
+    """Create all database tables defined in metadata and ensure schema columns exist."""
     Base.metadata.create_all(bind=engine)
+    with engine.begin() as conn:
+        conn.execute(text(
+            "ALTER TABLE documents "
+            "ADD COLUMN IF NOT EXISTS processing_status VARCHAR(50) NOT NULL DEFAULT 'UPLOADED', "
+            "ADD COLUMN IF NOT EXISTS processing_error TEXT, "
+            "ADD COLUMN IF NOT EXISTS processed_at TIMESTAMP WITHOUT TIME ZONE"
+        ))
+        conn.execute(text(
+            "CREATE INDEX IF NOT EXISTS ix_documents_processing_status ON documents (processing_status)"
+        ))
