@@ -97,7 +97,7 @@ function App() {
   const messages = activeSession?.messages ?? []
 
   // Auto-scroll on new messages or loading state
-  const isChatTab = location.pathname === '/chat' || (location.pathname === '/' && isAuthenticated && !needsOnboarding)
+  const isChatTab = !user?.is_admin && (location.pathname === '/chat' || (location.pathname === '/' && isAuthenticated && !needsOnboarding))
   useEffect(() => {
     if (isChatTab) {
       conversationEndRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -358,39 +358,7 @@ function App() {
           >
             <Mark size={22} />
           </button>
-          <button type="button" onClick={startNewChat} aria-label="Start a new chat" title="New chat">
-            <SidebarGlyph kind="plus" />
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              navigate('/chat')
-              focusComposer()
-            }}
-            aria-label="Search"
-            title="Search"
-          >
-            <SidebarGlyph kind="search" />
-          </button>
-          <button
-            type="button"
-            className={tab === 'analytics' ? 'active-rail-btn' : ''}
-            onClick={() => navigate('/analytics')}
-            aria-label="Topic Analytics"
-            title="Topic Analytics"
-          >
-            <SidebarGlyph kind="analytics" />
-          </button>
-          <button
-            type="button"
-            className={tab === 'practice' ? 'active-rail-btn' : ''}
-            onClick={() => navigate('/practice')}
-            aria-label="Practice Questions"
-            title="Practice & Quizzes"
-          >
-            <SidebarGlyph kind="practice" />
-          </button>
-          {user?.is_admin && (
+          {user?.is_admin ? (
             <button
               type="button"
               className={tab === 'admin-documents' ? 'active-rail-btn' : ''}
@@ -400,48 +368,75 @@ function App() {
             >
               <SidebarGlyph kind="documents" />
             </button>
+          ) : (
+            <>
+              <button type="button" onClick={startNewChat} aria-label="Start a new chat" title="New chat">
+                <SidebarGlyph kind="plus" />
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  navigate('/chat')
+                  focusComposer()
+                }}
+                aria-label="Search"
+                title="Search"
+              >
+                <SidebarGlyph kind="search" />
+              </button>
+              <button
+                type="button"
+                className={tab === 'analytics' ? 'active-rail-btn' : ''}
+                onClick={() => navigate('/analytics')}
+                aria-label="Topic Analytics"
+                title="Topic Analytics"
+              >
+                <SidebarGlyph kind="analytics" />
+              </button>
+              <button
+                type="button"
+                className={tab === 'practice' ? 'active-rail-btn' : ''}
+                onClick={() => navigate('/practice')}
+                aria-label="Practice Questions"
+                title="Practice & Quizzes"
+              >
+                <SidebarGlyph kind="practice" />
+              </button>
+              <button type="button" onClick={() => setIsSidebarOpen(true)} aria-label="Show conversation history" title="History">
+                <SidebarGlyph kind="history" />
+              </button>
+            </>
           )}
-          <button type="button" onClick={() => setIsSidebarOpen(true)} aria-label="Show conversation history" title="History">
-            <SidebarGlyph kind="history" />
-          </button>
 
           {/* Rail profile button with dropdown */}
           <div style={{ marginTop: 'auto', position: 'relative' }} ref={profileMenuRef}>
             {isProfileMenuOpen && (
               <div className="user-profile-dropdown rail-dropdown" role="menu">
-                {user?.is_admin && (
-                  <button
-                    type="button"
-                    className="profile-dropdown-btn"
-                    role="menuitem"
-                    onClick={() => {
-                      setIsProfileMenuOpen(false)
-                      navigate('/admin/documents')
-                    }}
-                  >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                      <polyline points="14 2 14 8 20 8" />
-                    </svg>
-                    <span>Manage Documents</span>
-                  </button>
+                {user?.is_admin ? (
+                  <div style={{ padding: '8px 12px', borderBottom: '1px solid var(--app-border)', marginBottom: 4 }}>
+                    <div style={{ fontWeight: 600, fontSize: 13, color: 'var(--app-text)' }}>{user.full_name || 'Administrator'}</div>
+                    <div style={{ fontSize: 11, color: 'var(--app-primary)' }}>⚡ Admin Console</div>
+                  </div>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      className="profile-dropdown-btn"
+                      role="menuitem"
+                      onClick={() => {
+                        setIsProfileMenuOpen(false)
+                        navigate('/settings')
+                      }}
+                    >
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3" />
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                      </svg>
+                      <span>Settings</span>
+                    </button>
+                    <div className="profile-dropdown-divider" />
+                  </>
                 )}
-                <button
-                  type="button"
-                  className="profile-dropdown-btn"
-                  role="menuitem"
-                  onClick={() => {
-                    setIsProfileMenuOpen(false)
-                    navigate('/settings')
-                  }}
-                >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="3" />
-                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-                  </svg>
-                  <span>Settings</span>
-                </button>
-                <div className="profile-dropdown-divider" />
                 <button
                   type="button"
                   className="profile-dropdown-btn danger"
@@ -479,46 +474,21 @@ function App() {
         <aside className="conversation-sidebar" id="conversation-sidebar" aria-label="Previous conversations">
           <div className="sidebar-brand">
             <span className="sidebar-brand-mark"><Mark /></span>
-            <span style={{ cursor: 'pointer' }} onClick={() => navigate('/chat')}>paperwise</span>
+            <span style={{ cursor: 'pointer' }} onClick={() => navigate(user?.is_admin ? '/admin/documents' : '/chat')}>
+              paperwise
+            </span>
+            {user?.is_admin && (
+              <span className="nav-pill-badge" style={{ background: 'rgba(0, 223, 130, 0.15)', color: 'var(--app-primary)', marginLeft: 8 }}>
+                Admin
+              </span>
+            )}
             <button className="sidebar-close" type="button" onClick={() => setIsSidebarOpen(false)} aria-label="Close sidebar">
               ×
             </button>
           </div>
 
           <nav className="sidebar-navigation" aria-label="Sidebar navigation">
-            <button type="button" className="new-chat-btn" onClick={startNewChat}>
-              <SidebarGlyph kind="plus" />
-              <span>New chat</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                navigate('/chat')
-                focusComposer()
-              }}
-            >
-              <SidebarGlyph kind="search" />
-              <span>Search</span>
-            </button>
-            <button
-              type="button"
-              className={`nav-analytics-btn ${tab === 'analytics' ? 'active' : ''}`}
-              onClick={() => navigate('/analytics')}
-            >
-              <SidebarGlyph kind="analytics" />
-              <span>Analytics</span>
-              <span className="nav-pill-badge">Trends</span>
-            </button>
-            <button
-              type="button"
-              className={`nav-practice-btn ${tab === 'practice' ? 'active' : ''}`}
-              onClick={() => navigate('/practice')}
-            >
-              <SidebarGlyph kind="practice" />
-              <span>Practice</span>
-              <span className="nav-pill-badge practice-badge">Quizzes</span>
-            </button>
-            {user?.is_admin && (
+            {user?.is_admin ? (
               <button
                 type="button"
                 className={`nav-practice-btn ${tab === 'admin-documents' ? 'active' : ''}`}
@@ -526,87 +496,118 @@ function App() {
               >
                 <SidebarGlyph kind="documents" />
                 <span>Documents</span>
-                <span className="nav-pill-badge" style={{ background: 'rgba(0, 223, 130, 0.15)', color: 'var(--app-primary)' }}>Admin</span>
               </button>
+            ) : (
+              <>
+                <button type="button" className="new-chat-btn" onClick={startNewChat}>
+                  <SidebarGlyph kind="plus" />
+                  <span>New chat</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigate('/chat')
+                    focusComposer()
+                  }}
+                >
+                  <SidebarGlyph kind="search" />
+                  <span>Search</span>
+                </button>
+                <button
+                  type="button"
+                  className={`nav-analytics-btn ${tab === 'analytics' ? 'active' : ''}`}
+                  onClick={() => navigate('/analytics')}
+                >
+                  <SidebarGlyph kind="analytics" />
+                  <span>Analytics</span>
+                  <span className="nav-pill-badge">Trends</span>
+                </button>
+                <button
+                  type="button"
+                  className={`nav-practice-btn ${tab === 'practice' ? 'active' : ''}`}
+                  onClick={() => navigate('/practice')}
+                >
+                  <SidebarGlyph kind="practice" />
+                  <span>Practice</span>
+                  <span className="nav-pill-badge practice-badge">Quizzes</span>
+                </button>
+              </>
             )}
           </nav>
 
-          <div className="sidebar-history-heading">History</div>
+          {!user?.is_admin && (
+            <>
+              <div className="sidebar-history-heading">History</div>
 
-          <div className="sidebar-history">
-            {historySessions.length === 0 || (historySessions.length === 1 && historySessions[0].messages.length === 0) ? (
-              <p className="sidebar-empty">Your previous chats will appear here.</p>
-            ) : (
-              <nav className="conversation-list" aria-label="Conversation history">
-                {historySessions.map((s) => {
-                  const isActive = tab === 'chat' && s.id === activeSessionId
-                  return (
-                    <div
-                      key={s.id}
-                      className={`conversation-item-wrap ${isActive ? 'active' : ''}`}
-                    >
-                      <button
-                        className="conversation-item"
-                        type="button"
-                        onClick={() => selectSession(s.id)}
-                      >
-                        <span className="conversation-title">{s.title || 'Untitled chat'}</span>
-                      </button>
-                      {historySessions.length > 1 && (
-                        <button
-                          className="conversation-delete"
-                          type="button"
-                          title="Delete chat"
-                          aria-label="Delete chat"
-                          onClick={(e) => deleteSession(s.id, e)}
+              <div className="sidebar-history">
+                {historySessions.length === 0 || (historySessions.length === 1 && historySessions[0].messages.length === 0) ? (
+                  <p className="sidebar-empty">Your previous chats will appear here.</p>
+                ) : (
+                  <nav className="conversation-list" aria-label="Conversation history">
+                    {historySessions.map((s) => {
+                      const isActive = tab === 'chat' && s.id === activeSessionId
+                      return (
+                        <div
+                          key={s.id}
+                          className={`conversation-item-wrap ${isActive ? 'active' : ''}`}
                         >
-                          ×
-                        </button>
-                      )}
-                    </div>
-                  )
-                })}
-              </nav>
-            )}
-          </div>
+                          <button
+                            className="conversation-item"
+                            type="button"
+                            onClick={() => selectSession(s.id)}
+                          >
+                            <span className="conversation-title">{s.title || 'Untitled chat'}</span>
+                          </button>
+                          {historySessions.length > 1 && (
+                            <button
+                              className="conversation-delete"
+                              type="button"
+                              title="Delete chat"
+                              aria-label="Delete chat"
+                              onClick={(e) => deleteSession(s.id, e)}
+                            >
+                              ×
+                            </button>
+                          )}
+                        </div>
+                      )
+                    })}
+                  </nav>
+                )}
+              </div>
+            </>
+          )}
 
           {/* User Profile / Settings Footer */}
           <div className="user-profile-footer" ref={profileMenuRef}>
             {isProfileMenuOpen && (
               <div className="user-profile-dropdown" role="menu">
-                {user?.is_admin && (
-                  <button
-                    type="button"
-                    className="profile-dropdown-btn"
-                    role="menuitem"
-                    onClick={() => {
-                      setIsProfileMenuOpen(false)
-                      navigate('/admin/documents')
-                    }}
-                  >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                      <polyline points="14 2 14 8 20 8" />
-                    </svg>
-                    <span>Manage Documents</span>
-                  </button>
+                {user?.is_admin ? (
+                  <div style={{ padding: '8px 12px', borderBottom: '1px solid var(--app-border)', marginBottom: 4 }}>
+                    <div style={{ fontWeight: 600, fontSize: 13, color: 'var(--app-text)' }}>{user.full_name || 'Administrator'}</div>
+                    <div style={{ fontSize: 11, color: 'var(--app-primary)' }}>⚡ Admin Console</div>
+                  </div>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      className="profile-dropdown-btn"
+                      role="menuitem"
+                      onClick={() => {
+                        setIsProfileMenuOpen(false)
+                        navigate('/settings')
+                      }}
+                    >
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3" />
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                      </svg>
+                      <span>Settings</span>
+                    </button>
+                    <div className="profile-dropdown-divider" />
+                  </>
                 )}
-                <button
-                  type="button"
-                  className="profile-dropdown-btn"
-                  role="menuitem"
-                  onClick={() => {
-                    setIsProfileMenuOpen(false)
-                    navigate('/settings')
-                  }}
-                >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="3" />
-                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-                  </svg>
-                  <span>Settings</span>
-                </button>
-                <div className="profile-dropdown-divider" />
+
                 <button
                   type="button"
                   className="profile-dropdown-btn danger"
@@ -663,6 +664,8 @@ function App() {
               onGetStarted={() => navigate('/register')}
               onLogin={() => navigate('/login')}
             />
+          ) : user?.is_admin ? (
+            <Navigate to="/admin/documents" replace />
           ) : needsOnboarding ? (
             <Navigate to="/onboarding" replace />
           ) : (
@@ -676,12 +679,16 @@ function App() {
         path="/login"
         element={
           isAuthenticated ? (
-            <Navigate to={needsOnboarding ? '/onboarding' : '/chat'} replace />
+            <Navigate to={user?.is_admin ? '/admin/documents' : needsOnboarding ? '/onboarding' : '/chat'} replace />
           ) : (
             <AuthPage
               initialTab="login"
               onModeChange={(mode) => navigate(mode === 'register' ? '/register' : '/login')}
               onComplete={(u) => {
+                if (u?.is_admin) {
+                  navigate('/admin/documents')
+                  return
+                }
                 const needs = u ? !u.onboarding_completed : needsOnboarding
                 navigate(needs ? '/onboarding' : '/chat')
               }}
@@ -695,12 +702,16 @@ function App() {
         path="/register"
         element={
           isAuthenticated ? (
-            <Navigate to={needsOnboarding ? '/onboarding' : '/chat'} replace />
+            <Navigate to={user?.is_admin ? '/admin/documents' : needsOnboarding ? '/onboarding' : '/chat'} replace />
           ) : (
             <AuthPage
               initialTab="register"
               onModeChange={(mode) => navigate(mode === 'register' ? '/register' : '/login')}
               onComplete={(u) => {
+                if (u?.is_admin) {
+                  navigate('/admin/documents')
+                  return
+                }
                 const needs = u ? !u.onboarding_completed : needsOnboarding
                 navigate(needs ? '/onboarding' : '/chat')
               }}
@@ -716,17 +727,21 @@ function App() {
         element={
           !isAuthenticated ? (
             <Navigate to="/login" replace />
+          ) : user?.is_admin ? (
+            <Navigate to="/admin/documents" replace />
           ) : (
             <ProfileSetup onComplete={() => navigate('/chat')} />
           )
         }
       />
-      {/* 4b. Settings (same as onboarding, but navigates back to /chat on complete) */}
+      {/* 4b. Settings (students only, admin goes to /admin/documents) */}
       <Route
         path="/settings"
         element={
           !isAuthenticated ? (
             <Navigate to="/login" replace />
+          ) : user?.is_admin ? (
+            <Navigate to="/admin/documents" replace />
           ) : (
             <ProfileSetup onComplete={() => navigate('/chat')} isEditMode />
           )
@@ -741,6 +756,8 @@ function App() {
         element={
           !isAuthenticated ? (
             <Navigate to="/login" replace />
+          ) : user?.is_admin ? (
+            <Navigate to="/admin/documents" replace />
           ) : needsOnboarding ? (
             <Navigate to="/onboarding" replace />
           ) : (
@@ -755,6 +772,8 @@ function App() {
         element={
           !isAuthenticated ? (
             <Navigate to="/login" replace />
+          ) : user?.is_admin ? (
+            <Navigate to="/admin/documents" replace />
           ) : needsOnboarding ? (
             <Navigate to="/onboarding" replace />
           ) : (
@@ -769,6 +788,8 @@ function App() {
         element={
           !isAuthenticated ? (
             <Navigate to="/login" replace />
+          ) : user?.is_admin ? (
+            <Navigate to="/admin/documents" replace />
           ) : needsOnboarding ? (
             <Navigate to="/onboarding" replace />
           ) : (
@@ -783,8 +804,6 @@ function App() {
         element={
           !isAuthenticated ? (
             <Navigate to="/login" replace />
-          ) : needsOnboarding ? (
-            <Navigate to="/onboarding" replace />
           ) : !user?.is_admin ? (
             <Navigate to="/chat" replace />
           ) : (

@@ -25,12 +25,23 @@ app.add_middleware(
 
 @app.on_event("startup")
 def on_startup():
-    """Attempt database table initialization on startup if tables don't already exist."""
+    """Attempt database table initialization and ensure default admin exists."""
     try:
         init_db()
         print("✓ Database initialized successfully.")
     except Exception as e:
         print(f"! Database initialization note: {e}")
+
+    try:
+        from app.database.session import SessionLocal
+        from app.services.user_service import UserService
+        with SessionLocal() as db:
+            service = UserService(db)
+            service.seed_admin_user(email="admin@paperwise.lk")
+            service.seed_admin_user(email="admin@paperwise.com")
+            print("✓ Default admin accounts verified (admin@paperwise.lk, admin@paperwise.com).")
+    except Exception as e:
+        print(f"! Admin auto-seed note: {e}")
 
 @app.get("/")
 @app.get("/api")

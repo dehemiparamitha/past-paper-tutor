@@ -55,27 +55,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const loginWithGoogle = async (idToken: string, grade?: number, targetExam?: string): Promise<UserProfile> => {
-    setIsLoading(true)
-    try {
-      const authRes = await apiLoginWithGoogle(idToken, grade, targetExam)
-      setUser(authRes.user)
-      setIsAuthModalOpen(false)
-      return authRes.user
-    } finally {
-      setIsLoading(false)
-    }
+    const authRes = await apiLoginWithGoogle(idToken, grade, targetExam)
+    setUser(authRes.user)
+    setIsAuthModalOpen(false)
+    return authRes.user
   }
 
   const loginWithEmail = async (email: string, pass: string): Promise<UserProfile> => {
-    setIsLoading(true)
-    try {
-      const authRes = await apiLoginWithEmail(email, pass)
-      setUser(authRes.user)
-      setIsAuthModalOpen(false)
-      return authRes.user
-    } finally {
-      setIsLoading(false)
-    }
+    const authRes = await apiLoginWithEmail(email, pass)
+    setUser(authRes.user)
+    setIsAuthModalOpen(false)
+    return authRes.user
   }
 
   const registerWithEmail = async (params: {
@@ -85,15 +75,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     grade?: number
     target_exam?: string
   }): Promise<UserProfile> => {
-    setIsLoading(true)
-    try {
-      const authRes = await apiRegisterWithEmail(params)
-      setUser(authRes.user)
-      setIsAuthModalOpen(false)
-      return authRes.user
-    } finally {
-      setIsLoading(false)
-    }
+    const authRes = await apiRegisterWithEmail(params)
+    setUser(authRes.user)
+    setIsAuthModalOpen(false)
+    return authRes.user
   }
 
   const completeOnboarding = async (data: OnboardingData) => {
@@ -109,8 +94,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const openAuthModal = () => setIsAuthModalOpen(true)
   const closeAuthModal = () => setIsAuthModalOpen(false)
 
-  // A new user needs onboarding if they are logged in but haven't completed it
-  const needsOnboarding = !!user && !user.onboarding_completed
+  // A new student needs onboarding if they are logged in but haven't completed it (admins bypass onboarding)
+  const needsOnboarding = !!user && !user.is_admin && !user.onboarding_completed
 
   return (
     <AuthContext.Provider
