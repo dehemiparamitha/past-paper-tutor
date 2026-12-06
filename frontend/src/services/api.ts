@@ -21,6 +21,7 @@ import type {
   DocumentListResponse,
   DocumentDownloadResponse,
   DocumentFilterParams,
+  ChatSession,
 } from '../types/api'
 
 const apiUrl = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
@@ -232,6 +233,74 @@ export async function updateUserProfile(data: Partial<OnboardingData>): Promise<
 }
 
 // --- RAG & Chat API ---
+
+interface BackendChatMessage {
+  id: string
+  session_id: string
+  sender: string
+  content: string
+  created_at: string
+}
+
+interface BackendChatSession {
+  id: string
+  title: string
+  created_at: string
+  updated_at: string
+  messages: BackendChatMessage[]
+}
+
+function mapBackendSession(s: BackendChatSession): ChatSession {
+  return {
+    id: s.id,
+    title: s.title === 'New Conversation' ? 'New chat' : s.title,
+    createdAt: Date.parse(s.created_at) || Date.now(),
+    updatedAt: Date.parse(s.updated_at) || Date.now(),
+    messages: (s.messages || []).map((m, idx) => ({
+      id: (Date.parse(m.created_at) || Date.now()) + idx,
+      role: m.sender === 'user' ? 'user' : 'assistant',
+      content: m.content,
+      createdAt: Date.parse(m.created_at) || Date.now(),
+    })),
+  }
+}
+
+export async function fetchChatSessions(): Promise<ChatSession[]> {
+  const response = await authFetch(`${apiBase}/chat/sessions`)
+  const rows = (await getJson(response)) as BackendChatSession[]
+  return (rows || []).map(mapBackendSession)
+}
+
+export async function createChatSession(title: string = 'New chat'): Promise<ChatSession> {
+  const response = await authFetch(`${apiBase}/chat/sessions`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title }),
+  })
+  const row = (await getJson(response)) as BackendChatSession
+  return mapBackendSession(row)
+}
+
+export async function sendSessionMessage(
+  sessionId: string,
+  content: string,
+): Promise<{ session_id: string; answer: string; title: string }> {
+  const response = await authFetch(`${apiBase}/chat/sessions/${sessionId}/message`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ content }),
+  })
+  return (await getJson(response)) as { session_id: string; answer: string; title: string }
+}
+
+export async function deleteChatSession(sessionId: string): Promise<void> {
+  const response = await authFetch(`${apiBase}/chat/sessions/${sessionId}`, {
+    method: 'DELETE',
+  })
+  if (!response.ok && response.status !== 404) {
+    await getJson(response)
+  }
+}
 
 export async function askTutor(question: string): Promise<string> {
   const response = await authFetch(`${apiBase}/chat`, {
