@@ -21,11 +21,15 @@ import { ProfileSetup } from './components/ProfileSetup'
 import { useAuth } from './context/AuthContext'
 import './App.css'
 
-const STORAGE_KEY = 'paperwise_chat_sessions_v1'
+const STORAGE_KEY_PREFIX = 'paperwise_chat_sessions_v1'
 
-function getInitialSessions(): ChatSession[] {
+function getStorageKey(userId?: string): string {
+  return userId ? `${STORAGE_KEY_PREFIX}_${userId}` : `${STORAGE_KEY_PREFIX}_guest`
+}
+
+function getSessionsForKey(storageKey: string): ChatSession[] {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    const raw = localStorage.getItem(storageKey)
     if (raw) {
       const parsed = JSON.parse(raw) as ChatSession[]
       if (Array.isArray(parsed) && parsed.length > 0) {
@@ -52,11 +56,14 @@ function App() {
   const navigate = useNavigate()
   const location = useLocation()
 
+  const storageKey = getStorageKey(user?.id)
+  const loadedStorageKeyRef = useRef<string>(storageKey)
+
   const [practiceTopic, setPracticeTopic] = useState<string>('')
   const [practiceGrade, setPracticeGrade] = useState<number | undefined>(undefined)
-  const [sessions, setSessions] = useState<ChatSession[]>(getInitialSessions)
+  const [sessions, setSessions] = useState<ChatSession[]>(() => getSessionsForKey(storageKey))
   const [activeSessionId, setActiveSessionId] = useState<string>(() => {
-    const initial = getInitialSessions()
+    const initial = getSessionsForKey(storageKey)
     return initial[0]?.id || `session_${Date.now()}`
   })
   const [question, setQuestion] = useState('')
@@ -70,14 +77,26 @@ function App() {
   const composerRef = useRef<HTMLTextAreaElement | null>(null)
   const conversationEndRef = useRef<HTMLDivElement | null>(null)
 
-  // Persist sessions to localStorage
+  // Reload user-scoped chat sessions whenever the authenticated user changes
   useEffect(() => {
+    if (loadedStorageKeyRef.current !== storageKey) {
+      const nextSessions = getSessionsForKey(storageKey)
+      loadedStorageKeyRef.current = storageKey
+      setSessions(nextSessions)
+      setActiveSessionId(nextSessions[0]?.id || `session_${Date.now()}`)
+      setError('')
+    }
+  }, [storageKey])
+
+  // Persist sessions to the active user's localStorage key
+  useEffect(() => {
+    if (loadedStorageKeyRef.current !== storageKey) return
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions))
+      localStorage.setItem(storageKey, JSON.stringify(sessions))
     } catch {
       // Storage quota or privacy mode
     }
-  }, [sessions])
+  }, [sessions, storageKey])
 
   // Close profile menu when clicking outside
   useEffect(() => {
