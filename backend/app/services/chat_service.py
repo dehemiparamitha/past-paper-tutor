@@ -1,5 +1,7 @@
 import uuid
+from datetime import datetime
 from typing import Optional, List, Dict, Any
+from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 from sqlalchemy import select, desc
 from app.models.chat import ChatSession, ChatMessage
@@ -21,10 +23,13 @@ class ChatService:
         sessions = list(self.db.execute(stmt).scalars().all())
         return [ChatSessionResponse.model_validate(s) for s in sessions]
 
-    def get_session(self, session_id: uuid.UUID) -> Optional[ChatSessionResponse]:
-        session = self.db.execute(
-            select(ChatSession).where(ChatSession.id == session_id)
-        ).scalar_one_or_none()
+    def get_session(
+        self, session_id: uuid.UUID, user_id: Optional[uuid.UUID] = None
+    ) -> Optional[ChatSessionResponse]:
+        stmt = select(ChatSession).where(ChatSession.id == session_id)
+        if user_id is not None:
+            stmt = stmt.where(ChatSession.user_id == user_id)
+        session = self.db.execute(stmt).scalar_one_or_none()
         if not session:
             return None
         return ChatSessionResponse.model_validate(session)
@@ -41,13 +46,26 @@ class ChatService:
         self.db.refresh(session)
         return ChatSessionResponse.model_validate(session)
 
+    def delete_session(self, session_id: uuid.UUID, user_id: uuid.UUID) -> bool:
+        session = self.db.execute(
+            select(ChatSession).where(
+                ChatSession.id == session_id,
+                ChatSession.user_id == user_id,
+            )
+        ).scalar_one_or_none()
+        if not session:
+            return False
+        self.db.delete(session)
+        self.db.commit()
+        return True
+
     def ask_in_session(
         self,
         session_id: uuid.UUID,
         question: str,
         user_id: Optional[uuid.UUID] = None,
     ) -> Dict[str, Any]:
-        # 1. Ensure session exists
+        # 1. Ensure session exists and belongs to the user
         session = self.db.execute(
             select(ChatSession).where(ChatSession.id == session_id)
         ).scalar_one_or_none()
@@ -60,8 +78,15 @@ class ChatService:
             )
             self.db.add(session)
             self.db.flush()
-        elif session.title == "New Conversation":
-            session.title = question[:40] + ("..." if len(question) > 40 else "")
+        else:
+            if user_id is not None and session.user_id != user_id:
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail="Not authorized to access this chat session.",
+                )
+            if session.title in ("New Conversation", "New chat"):
+                session.title = question[:40] + ("..." if len(question) > 40 else "")
+            session.updated_at = datetime.utcnow()
 
         # 2. Record User Message
         user_msg = ChatMessage(

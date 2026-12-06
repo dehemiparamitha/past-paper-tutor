@@ -3,6 +3,8 @@ from typing import Optional, List, Dict, Any
 from fastapi import APIRouter, Depends, Query, HTTPException, status
 from sqlalchemy.orm import Session
 from app.database.session import get_db
+from app.api.deps import get_current_user
+from app.models.user import User
 from app.schemas.chat import (
     ChatSessionResponse, ChatSessionCreate,
     ChatMessageResponse, ChatMessageCreate,
@@ -83,29 +85,32 @@ def get_important_topics():
 @router.get("/api/chat/sessions", response_model=List[ChatSessionResponse])
 def list_chat_sessions(
     limit: int = Query(50, ge=1, le=100),
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    """List chat sessions with persistent database history."""
+    """List chat sessions belonging to the authenticated user."""
     service = ChatService(db)
-    return service.list_sessions(limit=limit)
+    return service.list_sessions(user_id=current_user.id, limit=limit)
 
 @router.post("/api/chat/sessions", response_model=ChatSessionResponse, status_code=status.HTTP_201_CREATED)
 def create_chat_session(
     session_in: ChatSessionCreate,
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    """Create a new chat conversation session."""
+    """Create a new chat conversation session for the authenticated user."""
     service = ChatService(db)
-    return service.create_session(session_in)
+    return service.create_session(session_in, user_id=current_user.id)
 
 @router.get("/api/chat/sessions/{session_id}", response_model=ChatSessionResponse)
 def get_chat_session(
     session_id: uuid.UUID,
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    """Retrieve conversation messages for a specific session."""
+    """Retrieve conversation messages for a specific session owned by the user."""
     service = ChatService(db)
-    session = service.get_session(session_id)
+    session = service.get_session(session_id, user_id=current_user.id)
     if not session:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -117,6 +122,7 @@ def get_chat_session(
 def send_message_to_session(
     session_id: uuid.UUID,
     message_in: ChatMessageCreate,
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
     """Send a question into a session, saving messages and receiving RAG answer with citations."""
@@ -124,4 +130,20 @@ def send_message_to_session(
     return service.ask_in_session(
         session_id=session_id,
         question=message_in.content,
+        user_id=current_user.id,
     )
+
+@router.delete("/api/chat/sessions/{session_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_chat_session(
+    session_id: uuid.UUID,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Delete a chat session owned by the authenticated user."""
+    service = ChatService(db)
+    deleted = service.delete_session(session_id=session_id, user_id=current_user.id)
+    if not deleted:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Chat session {session_id} not found",
+        )

@@ -7,7 +7,14 @@ import {
   useNavigate,
   useLocation,
 } from 'react-router-dom'
-import { askTutor, findSimilarQuestions } from './services/api'
+import {
+  askTutor,
+  findSimilarQuestions,
+  fetchChatSessions,
+  createChatSession,
+  sendSessionMessage,
+  deleteChatSession,
+} from './services/api'
 import { isQuestionSearchRequest } from './services/intent'
 import type { ChatSession, Message } from './types/api'
 import { Mark } from './components/Mark'
@@ -21,11 +28,15 @@ import { ProfileSetup } from './components/ProfileSetup'
 import { useAuth } from './context/AuthContext'
 import './App.css'
 
-const STORAGE_KEY = 'paperwise_chat_sessions_v1'
+const STORAGE_KEY_PREFIX = 'paperwise_chat_sessions_v1'
 
-function getInitialSessions(): ChatSession[] {
+function getStorageKey(userId?: string): string {
+  return userId ? `${STORAGE_KEY_PREFIX}_${userId}` : `${STORAGE_KEY_PREFIX}_guest`
+}
+
+function getSessionsForKey(storageKey: string): ChatSession[] {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    const raw = localStorage.getItem(storageKey)
     if (raw) {
       const parsed = JSON.parse(raw) as ChatSession[]
       if (Array.isArray(parsed) && parsed.length > 0) {
@@ -52,11 +63,14 @@ function App() {
   const navigate = useNavigate()
   const location = useLocation()
 
+  const storageKey = getStorageKey(user?.id)
+  const loadedStorageKeyRef = useRef<string>(storageKey)
+
   const [practiceTopic, setPracticeTopic] = useState<string>('')
   const [practiceGrade, setPracticeGrade] = useState<number | undefined>(undefined)
-  const [sessions, setSessions] = useState<ChatSession[]>(getInitialSessions)
+  const [sessions, setSessions] = useState<ChatSession[]>(() => getSessionsForKey(storageKey))
   const [activeSessionId, setActiveSessionId] = useState<string>(() => {
-    const initial = getInitialSessions()
+    const initial = getSessionsForKey(storageKey)
     return initial[0]?.id || `session_${Date.now()}`
   })
   const [question, setQuestion] = useState('')
@@ -70,14 +84,46 @@ function App() {
   const composerRef = useRef<HTMLTextAreaElement | null>(null)
   const conversationEndRef = useRef<HTMLDivElement | null>(null)
 
-  // Persist sessions to localStorage
+  // Reload user-scoped chat sessions from localStorage + PostgreSQL when user changes
   useEffect(() => {
+    let cancelled = false
+
+    if (loadedStorageKeyRef.current !== storageKey) {
+      const nextSessions = getSessionsForKey(storageKey)
+      loadedStorageKeyRef.current = storageKey
+      setSessions(nextSessions)
+      setActiveSessionId(nextSessions[0]?.id || `session_${Date.now()}`)
+      setError('')
+    }
+
+    if (isAuthenticated && user && !user.is_admin) {
+      void fetchChatSessions()
+        .then((dbSessions) => {
+          if (cancelled || dbSessions.length === 0) return
+          setSessions(dbSessions)
+          setActiveSessionId((prevId) =>
+            dbSessions.some((s) => s.id === prevId) ? prevId : dbSessions[0].id,
+          )
+        })
+        .catch(() => {
+          // Keep cached localStorage sessions if backend is temporarily unreachable
+        })
+    }
+
+    return () => {
+      cancelled = true
+    }
+  }, [storageKey, isAuthenticated, user])
+
+  // Persist sessions to the active user's localStorage key
+  useEffect(() => {
+    if (loadedStorageKeyRef.current !== storageKey) return
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions))
+      localStorage.setItem(storageKey, JSON.stringify(sessions))
     } catch {
       // Storage quota or privacy mode
     }
-  }, [sessions])
+  }, [sessions, storageKey])
 
   // Close profile menu when clicking outside
   useEffect(() => {
@@ -145,6 +191,9 @@ function App() {
 
   const deleteSession = (sessionId: string, e: React.MouseEvent) => {
     e.stopPropagation()
+    if (isAuthenticated && !sessionId.startsWith('session_')) {
+      void deleteChatSession(sessionId).catch(() => {})
+    }
     setSessions((prev) => {
       const filtered = prev.filter((s) => s.id !== sessionId)
       if (filtered.length === 0) {
@@ -230,7 +279,28 @@ function App() {
     }
 
     try {
-      const answer = await askTutor(value)
+      let targetSessionId = activeSessionId
+      let answer = ''
+      let resolvedTitle: string | undefined
+
+      if (isAuthenticated) {
+        if (targetSessionId.startsWith('session_')) {
+          const created = await createChatSession(
+            value.length > 40 ? `${value.slice(0, 40)}...` : value,
+          )
+          targetSessionId = created.id
+          setSessions((prev) =>
+            prev.map((s) => (s.id === activeSessionId ? { ...s, id: created.id } : s)),
+          )
+          setActiveSessionId(created.id)
+        }
+        const res = await sendSessionMessage(targetSessionId, value)
+        answer = res.answer
+        resolvedTitle = res.title
+      } else {
+        answer = await askTutor(value)
+      }
+
       const assistantMsg: Message = {
         id: Date.now() + 1,
         role: 'assistant',
@@ -240,8 +310,13 @@ function App() {
 
       setSessions((prev) =>
         prev.map((s) =>
-          s.id === activeSessionId
-            ? { ...s, messages: [...s.messages, assistantMsg], updatedAt: Date.now() }
+          s.id === targetSessionId
+            ? {
+                ...s,
+                title: resolvedTitle || s.title,
+                messages: [...s.messages, assistantMsg],
+                updatedAt: Date.now(),
+              }
             : s,
         ),
       )
