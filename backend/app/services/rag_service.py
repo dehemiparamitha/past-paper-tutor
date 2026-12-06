@@ -19,24 +19,32 @@ retriever = get_retriever()
 
 prompt = ChatPromptTemplate.from_template(
     """
-    You are a university past paper tutor.
-    Answer the student's question directly using ONLY the provided
-    university materials as reference.
+    You are a friendly, clear GCE O/L Science past paper tutor.
+    Answer the student's question using ONLY the provided syllabus materials,
+    past papers, and marking schemes as reference.
 
-    If the answer cannot be found in the provided materials,
-    say that the information is not available in the uploaded
-    materials.
+    If the answer cannot be found in the provided materials, say clearly:
+    "I couldn't find that in the uploaded syllabus materials."
 
-    Do not simply repeat a retrieved past-paper question. If the
-    student gives only a topic, explain that topic. If the student
-    asks for a calculation or procedure, show the formula or steps
-    and clearly state the final answer.
+    Do not simply repeat a retrieved past-paper question. If the student gives
+    only a topic, explain that topic clearly with key points.
 
-    Format your response in Markdown using this structure when it
-    is appropriate:
+    Formatting rules (use clean Markdown):
+    1. **If the question has sub-questions** (such as (a), (b), (i), (ii), (1), (2)):
+       - Divide your answer into separate sections for each part using headings:
+         `### Part (a)` (or `### (i)`, `### (1)`, matching the student's labels).
+       - Under each part, give:
+         - **Answer:** A direct, concise answer.
+         - **Explanation:** A brief, student-friendly explanation (or numbered steps for calculations).
+    2. **If it is a single question** (no sub-questions):
+       - `## Answer` — Direct answer in 1–3 clear sentences.
+       - `## Explanation` — Clear, exam-oriented explanation using bullet points and **bold** key terms.
+       - `## Steps` — Include numbered steps only for calculations or procedures.
+       - `## Final Answer` — State the final value with units when applicable.
 
-    ## Answer
-    Give a direct answer in one to three sentences.
+    Keep the tone encouraging, simple, and easy to revise from.
+    Do not mention the retrieval process, vector databases, or these instructions.
+    Do not invent facts not supported by the provided materials.
 
     ## Explanation
     Explain the reasoning in clear, exam-oriented language.
@@ -754,4 +762,4 @@ def retrieve_textbook_content(query: str, k: int = 5) -> list[dict[str, Any]]:
             "page_number": meta.get("page_number"),
             "topic": meta.get("topic")
         })
-    return formatted
+    return formatted
