@@ -53,7 +53,8 @@ INSTRUCTIONS:
    - Ensure only ONE option is unequivocally correct.
    - Distractors should test common student misconceptions.
 4. For Structured Essay / Essay:
-   - Break down into standard O/L sub-parts: (a), (b), (i), (ii), etc.
+   - DO NOT generate multiple-choice options. Set "options": [] and "correct_answer": "".
+   - Break down into standard O/L sub-parts on separate lines: (a), (b), (i), (ii), etc.
    - Indicate marks for each subpart in square brackets, e.g. [1 mark], [2 marks].
    - Ensure the total marks for a structured question conform to standard O/L allocations (e.g. 5 to 15 marks).
 5. For every question, provide:
@@ -76,9 +77,9 @@ Return ONLY a valid JSON object matching this exact structure (no commentary, no
     {{
       "id": 1,
       "question": "Question text here...",
-      "question_type": "mcq",
-      "options": ["1) Option A", "2) Option B", "3) Option C", "4) Option D"],
-      "correct_answer": "1) Option A",
+      "question_type": "{question_type}",
+      "options": ["1) Option A", "2) Option B", "3) Option C", "4) Option D"],  // MUST be [] if question_type is not "mcq"
+      "correct_answer": "1) Option A",  // MUST be "" if question_type is not "mcq"
       "model_answer": "Full model answer here...",
       "marking_scheme": [
         {{"point": "Key point 1", "marks": 1}},
@@ -241,11 +242,13 @@ def generate_practice_questions(
             # Ensure each question has an ID and clean formatting
             for idx, q in enumerate(parsed["questions"], start=1):
                 q["id"] = q.get("id", idx)
-                q["question_type"] = q.get("question_type", effective_qtype)
-                if effective_qtype == "mcq" and "options" in q:
-                    # Guarantee options is a list
-                    if not isinstance(q["options"], list):
+                q["question_type"] = effective_qtype
+                if effective_qtype == "mcq":
+                    if not isinstance(q.get("options"), list):
                         q["options"] = []
+                else:
+                    q["options"] = []
+                    q["correct_answer"] = ""
                 # Ensure marking_scheme has proper fallback
                 if "marking_scheme" not in q or not isinstance(q["marking_scheme"], list):
                     q["marking_scheme"] = [{"point": q.get("model_answer", "Correct answer"), "marks": q.get("total_marks", 1)}]

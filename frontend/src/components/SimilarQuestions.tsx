@@ -1,3 +1,4 @@
+import Markdown from 'react-markdown'
 import type { SimilarQuestion } from '../types/api'
 
 type SimilarQuestionsProps = {
@@ -10,6 +11,14 @@ function formatQuestionType(questionType: string | null): string {
     .split('_')
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join(' ')
+}
+
+function formatStructuredQuestion(text: string): string {
+  if (!text) return ''
+  // Put sub-questions like (a), (b), (i), (ii), (1), (2) on clean separate lines
+  return text
+    .replace(/\s+(\([a-h]\)|\([ivx]+\)|\(\d+\))/gi, '\n\n$1')
+    .trim()
 }
 
 export function SimilarQuestions({ questions }: SimilarQuestionsProps) {
@@ -27,7 +36,9 @@ export function SimilarQuestions({ questions }: SimilarQuestionsProps) {
               {item.question_number !== null && <span>Q{item.question_number}</span>}
               <span>{formatQuestionType(item.question_type)}</span>
             </div>
-            <p className="similar-question-text" style={{ whiteSpace: 'pre-wrap' }}>{item.question}</p>
+            <div className="similar-question-text">
+              <Markdown>{formatStructuredQuestion(item.question)}</Markdown>
+            </div>
           </article>
         ))}
       </div>
