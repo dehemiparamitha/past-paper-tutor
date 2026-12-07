@@ -113,7 +113,7 @@ export function LandingPage({ onGetStarted, onLogin }: LandingPageProps) {
     <div className="landing-wrapper">
       <div className="landing-mesh-bg" />
 
-      {/* ================= HEADER / NAVIGATION ================= */}
+      {/* header/navigation */}
       <header className="landing-container">
         <nav className="landing-navbar" aria-label="Main Navigation">
           <a href="#" className="landing-brand">
@@ -152,7 +152,7 @@ export function LandingPage({ onGetStarted, onLogin }: LandingPageProps) {
         </nav>
       </header>
 
-      {/* ================= HERO SECTION ================= */}
+      {/* hero section */}
       <main>
         <section className="landing-container landing-hero">
           <div className="landing-announcement-badge">
@@ -203,7 +203,7 @@ export function LandingPage({ onGetStarted, onLogin }: LandingPageProps) {
           </div>
         </section>
 
-        {/* ================= CORE CAPABILITIES (BENTO GRID) ================= */}
+        {/* core capabilities */}
         <section id="features" className="landing-container landing-section">
           <span className="landing-section-tag">CORE CAPABILITIES</span>
           <h2 className="landing-section-title">Powering Smarter Preparation</h2>
@@ -253,7 +253,7 @@ export function LandingPage({ onGetStarted, onLogin }: LandingPageProps) {
           </div>
         </section>
 
-        {/* ================= SIMULATED RAG CHAT WORKSPACE ================= */}
+        {/* simulate rag chat */}
         <section id="workspace-demo" className="landing-container landing-section">
           <span className="landing-section-tag center">THE CORE ENGINE</span>
           <h2 className="landing-section-title center">Simulated RAG Chat Workspace</h2>
@@ -331,7 +331,7 @@ export function LandingPage({ onGetStarted, onLogin }: LandingPageProps) {
           </div>
         </section>
 
-        {/* ================= STUDY WORKFLOW SECTION ================= */}
+        {/* study workflow section */}
         <section id="how-it-works" className="landing-container landing-section">
           <span className="landing-section-tag center">STRESS-FREE STUDY WORKFLOW</span>
           <h2 className="landing-section-title center">How Paperwise Transforms Study Sessions</h2>
@@ -363,7 +363,7 @@ export function LandingPage({ onGetStarted, onLogin }: LandingPageProps) {
           </div>
         </section>
 
-        {/* ================= TESTIMONIALS SECTION ================= */}
+        {/* testimonial section */}
         <section className="landing-container landing-section">
           <span className="landing-section-tag">STUDENT SUCCESS STORIES</span>
           <h2 className="landing-section-title">Loved by ambitious scholars worldwide</h2>
@@ -401,7 +401,7 @@ export function LandingPage({ onGetStarted, onLogin }: LandingPageProps) {
           </div>
         </section>
 
-        {/* ================= PRICING SECTION ================= */}
+        {/* pricing section */}
         <section id="pricing" className="landing-container landing-section">
           <span className="landing-section-tag center">SIMPLE PLANS</span>
           <h2 className="landing-section-title center">Investment in Academic Performance</h2>
@@ -484,7 +484,7 @@ export function LandingPage({ onGetStarted, onLogin }: LandingPageProps) {
           </div>
         </section>
 
-        {/* ================= FINAL CTA SECTION ================= */}
+        {/* final cta section */}
         <section className="landing-container landing-final-cta">
           <div className="final-cta-card">
             <h2 className="final-cta-title">Take the Stress Out of Past Paper Prep Today</h2>
@@ -498,7 +498,7 @@ export function LandingPage({ onGetStarted, onLogin }: LandingPageProps) {
         </section>
       </main>
 
-      {/* ================= FOOTER ================= */}
+      {/* footer */}
       <footer className="landing-container landing-footer">
         <div className="landing-footer-grid">
           <div className="footer-brand-wrap">

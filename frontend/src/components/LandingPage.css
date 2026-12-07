@@ -54,9 +54,7 @@
   z-index: 1;
 }
 
-/* ==========================================================================
-   NAVIGATION BAR
-   ========================================================================== */
+/* navigation bar */
 .landing-navbar {
   display: flex;
   align-items: center;
@@ -146,9 +144,7 @@
   box-shadow: 0 4px 14px rgba(255, 255, 255, 0.15);
 }
 
-/* ==========================================================================
-   HERO SECTION
-   ========================================================================== */
+/* hero section */
 .landing-hero {
   padding: 80px 0 60px;
   text-align: center;
@@ -294,9 +290,7 @@
   line-height: 1.2;
 }
 
-/* ==========================================================================
-   SECTION HEADERS
-   ========================================================================== */
+/* section headers */
 .landing-section {
   padding: 90px 0;
   position: relative;
@@ -327,9 +321,7 @@
   text-align: center;
 }
 
-/* ==========================================================================
-   CORE CAPABILITIES SECTION (Bento Grid)
-   ========================================================================== */
+/* core capabilities section */
 .capabilities-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -389,9 +381,7 @@
   margin: 0;
 }
 
-/* ==========================================================================
-   SIMULATED RAG CHAT WORKSPACE (Workbench preview)
-   ========================================================================== */
+/* simulated rag chat workspace */
 .workspace-mockup-wrapper {
   background: var(--pw-surface);
   border: 1px solid var(--pw-border);
@@ -624,9 +614,7 @@
   background: var(--pw-primary-hover);
 }
 
-/* ==========================================================================
-   STUDY WORKFLOW SECTION
-   ========================================================================== */
+/* study workflow section */
 .workflow-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -672,9 +660,7 @@
   margin: 0;
 }
 
-/* ==========================================================================
-   TESTIMONIALS SECTION
-   ========================================================================== */
+/* testimonials section */
 .testimonials-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -716,9 +702,7 @@
   margin-top: 2px;
 }
 
-/* ==========================================================================
-   PRICING SECTION
-   ========================================================================== */
+/* pricing section */
 .pricing-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -863,9 +847,7 @@
   font-size: 0.85rem;
 }
 
-/* ==========================================================================
-   FINAL CTA SECTION
-   ========================================================================== */
+/* final cta section */
 .landing-final-cta {
   padding: 60px 0 100px;
 }
@@ -928,9 +910,7 @@
   transform: translateY(-1px);
 }
 
-/* ==========================================================================
-   FOOTER
-   ========================================================================== */
+/* footer */
 .landing-footer {
   border-top: 1px solid rgba(255, 255, 255, 0.05);
   padding: 64px 0 32px;
@@ -1022,9 +1002,7 @@
   height: 18px;
 }
 
-/* ==========================================================================
-   RESPONSIVE DESIGN
-   ========================================================================== */
+/* responsive design */
 @media (max-width: 960px) {
   .landing-stats-bar {
     grid-template-columns: repeat(2, 1fr);
