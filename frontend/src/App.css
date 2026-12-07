@@ -725,6 +725,10 @@ h1 {
   color: var(--app-text-muted);
   font-size: 15px;
   line-height: 1.65;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .message-content h1 {
@@ -927,6 +931,7 @@ h1 {
   min-height: 26px;
   max-height: 120px;
   resize: none;
+  overflow-y: hidden;
   color: var(--app-text-main);
   background: none;
   border: 0;

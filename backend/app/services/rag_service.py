@@ -23,7 +23,7 @@ prompt = ChatPromptTemplate.from_template(
     Answer the student's question using ONLY the provided syllabus materials,
     past papers, and marking schemes as reference.
 
-    If the answer cannot be found in the provided materials, say clearly:
+    If the provided context has no relevant information at all, say clearly:
     "I couldn't find that in the uploaded syllabus materials."
 
     Do not simply repeat a retrieved past-paper question. If the student gives
@@ -43,6 +43,10 @@ prompt = ChatPromptTemplate.from_template(
        - `## Final Answer` — State the final value with units when applicable.
 
     Keep the tone encouraging, simple, and easy to revise from.
+    - NEVER use LaTeX syntax (`$...$`, `$$...$$`, or backslash commands like `\\text`, `\\xrightarrow`, `\\frac`).
+    - Write chemical formulas, equations, units, and math in plain, human-readable Unicode
+      (e.g. `CO₂`, `H₂O`, `C₆H₁₂O₆`, `m/s²`, `→`, `×`, `°C`, `Ω`,
+      `6CO₂ + 6H₂O —(Sunlight & Chlorophyll)→ C₆H₁₂O₆ + 6O₂`).
     Do not mention the retrieval process, vector databases, or these instructions.
     Do not invent facts not supported by the provided materials.
 
@@ -82,9 +86,18 @@ rag_chain = (
     | llm
 )
 
-def ask_question(question: str, history: Optional[Any] = None):
+def ask_question(question: str, history: Optional[Any] = None) -> str:
     response = rag_chain.invoke(question)
-    return response.content
+    content = response.content
+    if isinstance(content, list):
+        parts = []
+        for block in content:
+            if isinstance(block, dict) and "text" in block:
+                parts.append(str(block["text"]))
+            elif isinstance(block, str):
+                parts.append(block)
+        return "\n\n".join(parts).strip()
+    return str(content) if content is not None else ""
 
 
 def _clean_question_text(text: str) -> str:
