@@ -212,7 +212,7 @@ export function ProfileSetup({ onComplete, isEditMode = false }: ProfileSetupPro
 
         {error && <div className="setup-error-banner">{error}</div>}
 
-        {/* SCREEN 1: Profile Basics */}
+        {/* Screen 1: Profile Basics */}
         {currentStep === 1 && (
           <form className="setup-body" onSubmit={handleNext}>
             <div className="setup-heading-group">
@@ -285,7 +285,7 @@ export function ProfileSetup({ onComplete, isEditMode = false }: ProfileSetupPro
           </form>
         )}
 
-        {/* SCREEN 2: Exam Selection */}
+        {/* Screen 2: Exam Selection */}
         {currentStep === 2 && (
           <div className="setup-body">
             <div className="setup-heading-group">
@@ -327,7 +327,7 @@ export function ProfileSetup({ onComplete, isEditMode = false }: ProfileSetupPro
           </div>
         )}
 
-        {/* SCREEN 3: Grade Selection */}
+        {/* Screen 3: Grade Selection */}
         {currentStep === 3 && (
           <div className="setup-body">
             <div className="setup-heading-group">
@@ -372,7 +372,7 @@ export function ProfileSetup({ onComplete, isEditMode = false }: ProfileSetupPro
           </div>
         )}
 
-        {/* SCREEN 4: Subject Setup */}
+        {/* Screen 4: Subject Setup */}
         {currentStep === 4 && (
           <div className="setup-body">
             <div className="setup-heading-group">
@@ -412,7 +412,7 @@ export function ProfileSetup({ onComplete, isEditMode = false }: ProfileSetupPro
           </div>
         )}
 
-        {/* SCREEN 5: Learning Preferences */}
+        {/* Screen 5: Learning Preferences */}
         {currentStep === 5 && (
           <div className="setup-body">
             <div className="setup-heading-group">
@@ -489,7 +489,7 @@ export function ProfileSetup({ onComplete, isEditMode = false }: ProfileSetupPro
           </div>
         )}
 
-        {/* SCREEN 6: Review & Confirmation */}
+        {/* Screen 6: Review & Confirmation */}
         {currentStep === 6 && (
           <div className="setup-body">
             <div className="setup-heading-group">

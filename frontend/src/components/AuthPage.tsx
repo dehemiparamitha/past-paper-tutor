@@ -243,9 +243,7 @@ export function AuthPage({ initialTab = 'login', onBack, onComplete, onModeChang
       {/* Main Container */}
       <div className="pw-exact-container">
 
-        {/* =========================================================================
-            LEFT COLUMN: HERO HEADLINE & VALUE PROP
-            ========================================================================= */}
+        {/* Left Column */}
         <div className="pw-exact-hero">
 
           {/* Logo Brand */}
@@ -308,9 +306,7 @@ export function AuthPage({ initialTab = 'login', onBack, onComplete, onModeChang
 
         </div>
 
-        {/* =========================================================================
-            RIGHT COLUMN: FLOATING AUTHENTICATION CARD
-            ========================================================================= */}
+        {/* Right Column */}
         <div className="pw-exact-card-wrap">
           <div className="pw-exact-card">
 
