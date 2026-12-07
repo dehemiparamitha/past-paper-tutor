@@ -29,6 +29,33 @@ import { useAuth } from './context/AuthContext'
 import './App.css'
 
 const STORAGE_KEY_PREFIX = 'paperwise_chat_sessions_v1'
+const SIDEBAR_MIN_WIDTH = 240
+const SIDEBAR_MAX_WIDTH = 440
+const SIDEBAR_DEFAULT_WIDTH = 300
+const SIDEBAR_WIDTH_KEY = 'paperwise_sidebar_width_v1'
+
+function getInitialSidebarWidth(): number {
+  try {
+    const raw = localStorage.getItem(SIDEBAR_WIDTH_KEY)
+    const parsed = raw ? parseInt(raw, 10) : NaN
+    if (!Number.isNaN(parsed)) {
+      return Math.min(SIDEBAR_MAX_WIDTH, Math.max(SIDEBAR_MIN_WIDTH, parsed))
+    }
+  } catch {
+    // ignore
+  }
+  return SIDEBAR_DEFAULT_WIDTH
+}
+
+function createEmptySession(): ChatSession {
+  return {
+    id: `session_${Date.now()}`,
+    title: 'New chat',
+    messages: [],
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+  }
+}
 
 function getStorageKey(userId?: string): string {
   return userId ? `${STORAGE_KEY_PREFIX}_${userId}` : `${STORAGE_KEY_PREFIX}_guest`
@@ -90,6 +117,8 @@ function App() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
   const [isSidebarOpen, setIsSidebarOpen] = useState(true)
+  const [sidebarWidth, setSidebarWidth] = useState<number>(getInitialSidebarWidth)
+  const isResizingRef = useRef(false)
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false)
   const profileMenuRef = useRef<HTMLDivElement | null>(null)
 
@@ -104,17 +133,27 @@ function App() {
     if (loadedStorageKeyRef.current !== storageKey) {
       const nextSessions = getSessionsForKey(storageKey)
       loadedStorageKeyRef.current = storageKey
-      setSessions(nextSessions)
-      let restoredId = nextSessions[0]?.id || `session_${Date.now()}`
+      let savedId: string | null = null
       try {
-        const savedId = localStorage.getItem(activeSessionKey)
-        if (savedId && nextSessions.some((s) => s.id === savedId)) {
-          restoredId = savedId
-        }
+        savedId = localStorage.getItem(activeSessionKey)
       } catch {
         // ignore
       }
-      setActiveSessionId(restoredId)
+
+      if (savedId && nextSessions.some((s) => s.id === savedId)) {
+        setSessions(nextSessions)
+        setActiveSessionId(savedId)
+      } else {
+        const existingEmpty = nextSessions.find((s) => s.messages.length === 0)
+        if (existingEmpty) {
+          setSessions(nextSessions)
+          setActiveSessionId(existingEmpty.id)
+        } else {
+          const fresh = createEmptySession()
+          setSessions([fresh, ...nextSessions])
+          setActiveSessionId(fresh.id)
+        }
+      }
       setError('')
     }
 
@@ -122,10 +161,20 @@ function App() {
       void fetchChatSessions()
         .then((dbSessions) => {
           if (cancelled || dbSessions.length === 0) return
-          setSessions(dbSessions)
-          setActiveSessionId((prevId) =>
-            dbSessions.some((s) => s.id === prevId) ? prevId : dbSessions[0].id,
-          )
+          let savedId: string | null = null
+          try {
+            savedId = localStorage.getItem(activeSessionKey)
+          } catch {
+            // ignore
+          }
+          if (savedId && dbSessions.some((s) => s.id === savedId)) {
+            setSessions(dbSessions)
+            setActiveSessionId(savedId)
+          } else {
+            const fresh = createEmptySession()
+            setSessions([fresh, ...dbSessions])
+            setActiveSessionId(fresh.id)
+          }
         })
         .catch(() => {
           // Keep cached localStorage sessions if backend is temporarily unreachable
@@ -155,6 +204,41 @@ function App() {
       // Storage quota or privacy mode
     }
   }, [activeSessionId, activeSessionKey, storageKey])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(SIDEBAR_WIDTH_KEY, String(sidebarWidth))
+    } catch {
+      // ignore
+    }
+  }, [sidebarWidth])
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!isResizingRef.current) return
+      const clamped = Math.min(SIDEBAR_MAX_WIDTH, Math.max(SIDEBAR_MIN_WIDTH, e.clientX))
+      setSidebarWidth(clamped)
+    }
+    const handleMouseUp = () => {
+      if (!isResizingRef.current) return
+      isResizingRef.current = false
+      document.body.style.cursor = ''
+      document.body.style.userSelect = ''
+    }
+    window.addEventListener('mousemove', handleMouseMove)
+    window.addEventListener('mouseup', handleMouseUp)
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove)
+      window.removeEventListener('mouseup', handleMouseUp)
+    }
+  }, [])
+
+  const startSidebarResize = (e: React.MouseEvent) => {
+    e.preventDefault()
+    isResizingRef.current = true
+    document.body.style.cursor = 'col-resize'
+    document.body.style.userSelect = 'none'
+  }
 
   // Close profile menu when clicking outside
   useEffect(() => {
@@ -378,6 +462,7 @@ function App() {
     <main
       className={`page ${messages.length > 0 && tab === 'chat' ? 'chat-mode' : ''} ${tab === 'analytics' || tab === 'admin-documents' ? 'analytics-mode' : ''
         } ${tab === 'practice' ? 'practice-mode' : ''} ${isSidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}
+      style={{ '--sidebar-width': `${sidebarWidth}px` } as React.CSSProperties}
     >
       {tab === 'chat' && (
         <>
@@ -549,6 +634,11 @@ function App() {
                   role="menuitem"
                   onClick={async () => {
                     setIsProfileMenuOpen(false)
+                    try {
+                      localStorage.removeItem(activeSessionKey)
+                    } catch {
+                      // ignore
+                    }
                     await logout()
                     navigate('/')
                   }}
@@ -577,7 +667,20 @@ function App() {
       )}
 
       {isSidebarOpen && (
-        <aside className="conversation-sidebar" id="conversation-sidebar" aria-label="Previous conversations">
+        <aside
+          className="conversation-sidebar"
+          id="conversation-sidebar"
+          aria-label="Previous conversations"
+          style={{ width: sidebarWidth }}
+        >
+          <div
+            className="sidebar-resize-handle"
+            onMouseDown={startSidebarResize}
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Resize sidebar"
+            title="Drag to resize sidebar"
+          />
           <div className="sidebar-brand">
             <span className="sidebar-brand-mark"><Mark /></span>
             <span style={{ cursor: 'pointer' }} onClick={() => navigate(user?.is_admin ? '/admin/documents' : '/chat')}>
@@ -720,6 +823,11 @@ function App() {
                   role="menuitem"
                   onClick={async () => {
                     setIsProfileMenuOpen(false)
+                    try {
+                      localStorage.removeItem(activeSessionKey)
+                    } catch {
+                      // ignore
+                    }
                     await logout()
                     navigate('/')
                   }}
