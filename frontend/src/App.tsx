@@ -33,6 +33,8 @@ const SIDEBAR_MIN_WIDTH = 240
 const SIDEBAR_MAX_WIDTH = 440
 const SIDEBAR_DEFAULT_WIDTH = 300
 const SIDEBAR_WIDTH_KEY = 'paperwise_sidebar_width_v1'
+const INITIAL_HISTORY_COUNT = 30
+const HISTORY_PAGE_SIZE = 10
 
 function getInitialSidebarWidth(): number {
   try {
@@ -118,6 +120,12 @@ function App() {
   const [error, setError] = useState('')
   const [isSidebarOpen, setIsSidebarOpen] = useState(true)
   const [sidebarWidth, setSidebarWidth] = useState<number>(getInitialSidebarWidth)
+  const [visibleHistoryCount, setVisibleHistoryCount] = useState(INITIAL_HISTORY_COUNT)
+  const [historyOffset, setHistoryOffset] = useState(0)
+  const [hasMoreServerHistory, setHasMoreServerHistory] = useState(false)
+  const [isServerHistoryReady, setIsServerHistoryReady] = useState<boolean | null>(null)
+  const [isLoadingMoreHistory, setIsLoadingMoreHistory] = useState(false)
+  const [historyLoadError, setHistoryLoadError] = useState('')
   const isResizingRef = useRef(false)
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false)
   const profileMenuRef = useRef<HTMLDivElement | null>(null)
@@ -133,6 +141,12 @@ function App() {
     if (loadedStorageKeyRef.current !== storageKey) {
       const nextSessions = getSessionsForKey(storageKey)
       loadedStorageKeyRef.current = storageKey
+      setVisibleHistoryCount(INITIAL_HISTORY_COUNT)
+      setHistoryOffset(0)
+      setHasMoreServerHistory(false)
+      setIsServerHistoryReady(null)
+      setIsLoadingMoreHistory(false)
+      setHistoryLoadError('')
       let savedId: string | null = null
       try {
         savedId = localStorage.getItem(activeSessionKey)
@@ -158,9 +172,14 @@ function App() {
     }
 
     if (isAuthenticated && user && !user.is_admin) {
-      void fetchChatSessions()
+      setIsServerHistoryReady(null)
+      void fetchChatSessions(INITIAL_HISTORY_COUNT, 0)
         .then((dbSessions) => {
-          if (cancelled || dbSessions.length === 0) return
+          if (cancelled) return
+          setHistoryOffset(dbSessions.length)
+          setHasMoreServerHistory(dbSessions.length === INITIAL_HISTORY_COUNT)
+          setIsServerHistoryReady(dbSessions.length > 0)
+          if (dbSessions.length === 0) return
           let savedId: string | null = null
           try {
             savedId = localStorage.getItem(activeSessionKey)
@@ -170,6 +189,12 @@ function App() {
           if (savedId && dbSessions.some((s) => s.id === savedId)) {
             setSessions(dbSessions)
             setActiveSessionId(savedId)
+          } else if (savedId && getSessionsForKey(storageKey).some((s) => s.id === savedId)) {
+            const cachedActiveSession = getSessionsForKey(storageKey).find((s) => s.id === savedId)
+            if (cachedActiveSession) {
+              setSessions([...dbSessions, cachedActiveSession])
+              setActiveSessionId(savedId)
+            }
           } else {
             const fresh = createEmptySession()
             setSessions([fresh, ...dbSessions])
@@ -178,6 +203,7 @@ function App() {
         })
         .catch(() => {
           // Keep cached localStorage sessions if backend is temporarily unreachable
+          if (!cancelled) setIsServerHistoryReady(false)
         })
     }
 
@@ -329,6 +355,35 @@ function App() {
     })
   }
 
+  const loadMoreHistory = async () => {
+    if (isLoadingMoreHistory) return
+
+    setHistoryLoadError('')
+    if (isServerHistoryReady !== true || !isAuthenticated || !user || user.is_admin) {
+      setVisibleHistoryCount((count) => count + HISTORY_PAGE_SIZE)
+      return
+    }
+
+    setIsLoadingMoreHistory(true)
+    try {
+      const nextSessions = await fetchChatSessions(HISTORY_PAGE_SIZE, historyOffset)
+      setSessions((previousSessions) => {
+        const existingIds = new Set(previousSessions.map((session) => session.id))
+        return [
+          ...previousSessions,
+          ...nextSessions.filter((session) => !existingIds.has(session.id)),
+        ]
+      })
+      setHistoryOffset((offset) => offset + nextSessions.length)
+      setHasMoreServerHistory(nextSessions.length === HISTORY_PAGE_SIZE)
+      setVisibleHistoryCount((count) => count + HISTORY_PAGE_SIZE)
+    } catch {
+      setHistoryLoadError('Could not load more chats. Please try again.')
+    } finally {
+      setIsLoadingMoreHistory(false)
+    }
+  }
+
   const focusComposer = () => {
     composerRef.current?.focus()
   }
@@ -444,6 +499,12 @@ function App() {
 
   // Filter only sessions that have at least one message or the current empty session
   const historySessions = sessions.filter((s) => s.messages.length > 0 || s.id === activeSessionId)
+  const visibleHistorySessions = historySessions.slice(0, visibleHistoryCount)
+  const canLoadMoreHistory = isAuthenticated && user && !user.is_admin
+    ? isServerHistoryReady === true
+      ? hasMoreServerHistory
+      : isServerHistoryReady === false && historySessions.length > visibleHistoryCount
+    : historySessions.length > visibleHistoryCount
 
   // Loading spinner while auth is initializing
   if (authIsLoading) {
@@ -752,36 +813,51 @@ function App() {
                 {historySessions.length === 0 || (historySessions.length === 1 && historySessions[0].messages.length === 0) ? (
                   <p className="sidebar-empty">Your previous chats will appear here.</p>
                 ) : (
-                  <nav className="conversation-list" aria-label="Conversation history">
-                    {historySessions.map((s) => {
-                      const isActive = tab === 'chat' && s.id === activeSessionId
-                      return (
-                        <div
-                          key={s.id}
-                          className={`conversation-item-wrap ${isActive ? 'active' : ''}`}
-                        >
-                          <button
-                            className="conversation-item"
-                            type="button"
-                            onClick={() => selectSession(s.id)}
+                  <>
+                    <nav className="conversation-list" aria-label="Conversation history">
+                      {visibleHistorySessions.map((s) => {
+                        const isActive = tab === 'chat' && s.id === activeSessionId
+                        return (
+                          <div
+                            key={s.id}
+                            className={`conversation-item-wrap ${isActive ? 'active' : ''}`}
                           >
-                            <span className="conversation-title">{s.title || 'Untitled chat'}</span>
-                          </button>
-                          {historySessions.length > 1 && (
                             <button
-                              className="conversation-delete"
+                              className="conversation-item"
                               type="button"
-                              title="Delete chat"
-                              aria-label="Delete chat"
-                              onClick={(e) => deleteSession(s.id, e)}
+                              onClick={() => selectSession(s.id)}
                             >
-                              ×
+                              <span className="conversation-title">{s.title || 'Untitled chat'}</span>
                             </button>
-                          )}
-                        </div>
-                      )
-                    })}
-                  </nav>
+                            {historySessions.length > 1 && (
+                              <button
+                                className="conversation-delete"
+                                type="button"
+                                title="Delete chat"
+                                aria-label="Delete chat"
+                                onClick={(e) => deleteSession(s.id, e)}
+                              >
+                                ×
+                              </button>
+                            )}
+                          </div>
+                        )
+                      })}
+                    </nav>
+                    {canLoadMoreHistory && (
+                      <>
+                        <button
+                          className="sidebar-see-more"
+                          type="button"
+                          disabled={isLoadingMoreHistory}
+                          onClick={() => void loadMoreHistory()}
+                        >
+                          {isLoadingMoreHistory ? 'Loading...' : 'See more'}
+                        </button>
+                        {historyLoadError && <p className="sidebar-history-error" role="alert">{historyLoadError}</p>}
+                      </>
+                    )}
+                  </>
                 )}
               </div>
             </>
