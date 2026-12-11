@@ -84,13 +84,14 @@ def get_important_topics():
 
 @router.get("/api/chat/sessions", response_model=List[ChatSessionResponse])
 def list_chat_sessions(
-    limit: int = Query(50, ge=1, le=100),
+    limit: int = Query(30, ge=1, le=100),
+    offset: int = Query(0, ge=0),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
     """List chat sessions belonging to the authenticated user."""
     service = ChatService(db)
-    return service.list_sessions(user_id=current_user.id, limit=limit)
+    return service.list_sessions(user_id=current_user.id, limit=limit, offset=offset)
 
 @router.post("/api/chat/sessions", response_model=ChatSessionResponse, status_code=status.HTTP_201_CREATED)
 def create_chat_session(

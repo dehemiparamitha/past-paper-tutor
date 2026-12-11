@@ -54,9 +54,9 @@ async def root():
         "docs_url": "/docs",
     }
 
-# Register all modular routers
+# Register all modular routers (chat_router before questions_router so /api/questions/similar isn't shadowed by /{question_id})
 app.include_router(auth_router)
 app.include_router(documents_router)
-app.include_router(questions_router)
 app.include_router(chat_router)
+app.include_router(questions_router)
 app.include_router(practice_router)

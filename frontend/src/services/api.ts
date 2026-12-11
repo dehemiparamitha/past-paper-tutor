@@ -265,8 +265,9 @@ function mapBackendSession(s: BackendChatSession): ChatSession {
   }
 }
 
-export async function fetchChatSessions(): Promise<ChatSession[]> {
-  const response = await authFetch(`${apiBase}/chat/sessions`)
+export async function fetchChatSessions(limit = 30, offset = 0): Promise<ChatSession[]> {
+  const query = new URLSearchParams({ limit: String(limit), offset: String(offset) })
+  const response = await authFetch(`${apiBase}/chat/sessions?${query.toString()}`)
   const rows = (await getJson(response)) as BackendChatSession[]
   return (rows || []).map(mapBackendSession)
 }
