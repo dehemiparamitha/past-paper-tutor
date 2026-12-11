@@ -15,11 +15,13 @@ class ChatService:
     def __init__(self, db: Session):
         self.db = db
 
-    def list_sessions(self, user_id: Optional[uuid.UUID] = None, limit: int = 50) -> List[ChatSessionResponse]:
+    def list_sessions(
+        self, user_id: Optional[uuid.UUID] = None, limit: int = 30, offset: int = 0
+    ) -> List[ChatSessionResponse]:
         stmt = select(ChatSession)
         if user_id is not None:
             stmt = stmt.where(ChatSession.user_id == user_id)
-        stmt = stmt.order_by(desc(ChatSession.updated_at)).limit(limit)
+        stmt = stmt.order_by(desc(ChatSession.updated_at), desc(ChatSession.id)).offset(offset).limit(limit)
         sessions = list(self.db.execute(stmt).scalars().all())
         return [ChatSessionResponse.model_validate(s) for s in sessions]
 
