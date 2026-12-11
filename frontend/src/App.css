@@ -420,6 +420,25 @@ h1 {
   overflow-y: auto;
   overflow-x: hidden;
   padding-right: 2px;
+  scrollbar-color: rgba(90, 100, 110, 0.28) transparent;
+  scrollbar-width: thin;
+}
+
+.sidebar-history::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar-history::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-history::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: rgba(90, 100, 110, 0.28);
+}
+
+.sidebar-history::-webkit-scrollbar-thumb:hover {
+  background: rgba(110, 120, 130, 0.42);
 }
 
 .sidebar-empty {
