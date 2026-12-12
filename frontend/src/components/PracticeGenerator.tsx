@@ -208,75 +208,99 @@ export function PracticeGenerator({
       {/* 2. Minimalist Generator Control Box */}
       {generatedQuestions.length === 0 ? (
         <div className="practice-generator-box">
+          <div className="practice-generator-heading">
+            <div>
+              <span className="practice-step-label">Practice setup</span>
+              <h2>Choose your question format</h2>
+            </div>
+            {selectedTopic && (
+              <span className="practice-selected-topic">
+                {topics.find((topic) => topic.key === selectedTopic)?.display_name || formatName(selectedTopic)}
+              </span>
+            )}
+          </div>
+
           {/* Row 1: Compact dropdowns: Grade, Subject, Topic */}
           <div className="practice-filters-row">
-            <select
-              className="practice-select"
-              value={gradeFilter}
-              onChange={(e) => setGradeFilter(e.target.value as 'all' | '10' | '11')}
-              aria-label="Filter Grade"
-            >
-              <option value="all">All Grades</option>
-              <option value="10">Grade 10</option>
-              <option value="11">Grade 11</option>
-            </select>
+            <label className="practice-field">
+              <span>Grade</span>
+              <select
+                className="practice-select"
+                value={gradeFilter}
+                onChange={(e) => setGradeFilter(e.target.value as 'all' | '10' | '11')}
+                aria-label="Filter Grade"
+              >
+                <option value="all">All grades</option>
+                <option value="10">Grade 10</option>
+                <option value="11">Grade 11</option>
+              </select>
+            </label>
 
-            <select
-              className="practice-select"
-              value={subjectFilter}
-              onChange={(e) => setSubjectFilter(e.target.value as 'all' | 'physics' | 'chemistry' | 'biology')}
-              aria-label="Filter Subject"
-            >
-              <option value="all">All Subjects</option>
-              <option value="physics">Physics</option>
-              <option value="chemistry">Chemistry</option>
-              <option value="biology">Biology</option>
-            </select>
+            <label className="practice-field">
+              <span>Subject</span>
+              <select
+                className="practice-select"
+                value={subjectFilter}
+                onChange={(e) => setSubjectFilter(e.target.value as 'all' | 'physics' | 'chemistry' | 'biology')}
+                aria-label="Filter Subject"
+              >
+                <option value="all">All subjects</option>
+                <option value="physics">Physics</option>
+                <option value="chemistry">Chemistry</option>
+                <option value="biology">Biology</option>
+              </select>
+            </label>
 
-            <select
-              className="practice-select practice-topic-select"
-              value={selectedTopic}
-              disabled={isTopicsLoading || filteredTopics.length === 0}
-              onChange={(e) => setSelectedTopic(e.target.value)}
-              aria-label="Select Topic"
-            >
-              {isTopicsLoading ? (
-                <option value="">Loading topics...</option>
-              ) : filteredTopics.length === 0 ? (
-                <option value="">No matching topics</option>
-              ) : (
-                filteredTopics.map((t) => (
-                  <option key={t.key} value={t.key}>
-                    {t.display_name}
-                  </option>
-                ))
-              )}
-            </select>
+            <label className="practice-field practice-topic-field">
+              <span>Topic</span>
+              <select
+                className="practice-select practice-topic-select"
+                value={selectedTopic}
+                disabled={isTopicsLoading || filteredTopics.length === 0}
+                onChange={(e) => setSelectedTopic(e.target.value)}
+                aria-label="Select Topic"
+              >
+                {isTopicsLoading ? (
+                  <option value="">Loading topics...</option>
+                ) : filteredTopics.length === 0 ? (
+                  <option value="">No matching topics</option>
+                ) : (
+                  filteredTopics.map((t) => (
+                    <option key={t.key} value={t.key}>
+                      {t.display_name}
+                    </option>
+                  ))
+                )}
+              </select>
+            </label>
           </div>
 
           {/* Row 2: Question Type Segmented Control */}
-          <div className="practice-segmented-control" role="group" aria-label="Question Type">
-            <button
-              type="button"
-              className={`segment-btn ${questionType === 'mcq' ? 'active' : ''}`}
-              onClick={() => setQuestionType('mcq')}
-            >
-              MCQ
-            </button>
-            <button
-              type="button"
-              className={`segment-btn ${questionType === 'structured_essay' ? 'active' : ''}`}
-              onClick={() => setQuestionType('structured_essay')}
-            >
-              Structured
-            </button>
-            <button
-              type="button"
-              className={`segment-btn ${questionType === 'essay' ? 'active' : ''}`}
-              onClick={() => setQuestionType('essay')}
-            >
-              Essay
-            </button>
+          <div className="practice-format-section">
+            <span className="practice-control-label">Question format</span>
+            <div className="practice-segmented-control" role="group" aria-label="Question Type">
+              <button
+                type="button"
+                className={`segment-btn ${questionType === 'mcq' ? 'active' : ''}`}
+                onClick={() => setQuestionType('mcq')}
+              >
+                MCQ
+              </button>
+              <button
+                type="button"
+                className={`segment-btn ${questionType === 'structured_essay' ? 'active' : ''}`}
+                onClick={() => setQuestionType('structured_essay')}
+              >
+                Structured
+              </button>
+              <button
+                type="button"
+                className={`segment-btn ${questionType === 'essay' ? 'active' : ''}`}
+                onClick={() => setQuestionType('essay')}
+              >
+                Essay
+              </button>
+            </div>
           </div>
 
           {/* Row 3: Difficulty and Number of Questions */}
