@@ -521,7 +521,7 @@ function App() {
   // Helper render for the authenticated main workspace (Chat, Analytics, Practice, Admin Documents)
   const renderAuthenticatedWorkspace = (tab: 'chat' | 'analytics' | 'practice' | 'admin-documents') => (
     <main
-      className={`page ${messages.length > 0 && tab === 'chat' ? 'chat-mode' : ''} ${tab === 'analytics' || tab === 'admin-documents' ? 'analytics-mode' : ''
+      className={`page ${messages.length > 0 && tab === 'chat' ? 'chat-mode' : ''} ${messages.length === 0 && tab === 'chat' ? 'chat-empty-mode' : ''} ${tab === 'analytics' || tab === 'admin-documents' ? 'analytics-mode' : ''
         } ${tab === 'practice' ? 'practice-mode' : ''} ${isSidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}
       style={{ '--sidebar-width': `${sidebarWidth}px` } as React.CSSProperties}
     >
