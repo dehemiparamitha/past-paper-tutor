@@ -44,11 +44,9 @@
   gap: 6px;
 }
 
-.admin-page-heading h1 {
-  font-size: 28px;
-  font-weight: 700;
+.page .admin-page-heading h1 {
+  font: 600 26px/1.2 var(--app-font-sans);
   letter-spacing: -0.02em;
-  line-height: 1.2;
   margin: 0;
   color: #f8fafc;
 }
@@ -63,7 +61,7 @@
 /* Alerts */
 .admin-alert {
   padding: 11px 15px;
-  border-radius: 8px;
+  border-radius: 6px;
   font-size: 13.5px;
   display: flex;
   align-items: center;
@@ -100,7 +98,7 @@
 .admin-two-col {
   display: grid;
   grid-template-columns: minmax(300px, 340px) minmax(0, 1fr);
-  gap: 24px;
+  gap: 20px;
   align-items: start;
 }
 
@@ -112,10 +110,10 @@
 
 /* Shared Card */
 .admin-card {
-  background: #0b1618;
+  background: var(--app-surface);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  padding: 24px;
+  border-radius: 8px;
+  padding: 22px;
   box-sizing: border-box;
 }
 
@@ -161,9 +159,9 @@
   width: 100%;
   height: 40px;
   padding: 0 12px;
-  background: #071012;
+  background: #0c1015;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+  border-radius: 6px;
   color: #f1f5f9;
   font-size: 13.5px;
   outline: none;
@@ -172,7 +170,7 @@
 }
 
 .admin-input:focus {
-  border-color: #10b981;
+  border-color: var(--app-primary);
 }
 
 .admin-input:disabled {
@@ -183,8 +181,8 @@
 /* Dropzone */
 .admin-dropzone {
   border: 1.5px dashed rgba(255, 255, 255, 0.16);
-  border-radius: 10px;
-  background: rgba(7, 16, 18, 0.7);
+  border-radius: 8px;
+  background: #0c1015;
   padding: 28px 18px;
   text-align: center;
   cursor: pointer;
@@ -197,18 +195,18 @@
 
 .admin-dropzone:hover,
 .admin-dropzone.dragging {
-  border-color: #10b981;
-  background: rgba(16, 185, 129, 0.05);
+  border-color: var(--app-primary);
+  background: rgba(0, 223, 130, 0.04);
 }
 
 .admin-dropzone.has-file {
   padding: 14px;
   border-style: solid;
-  border-color: rgba(16, 185, 129, 0.35);
+  border-color: rgba(0, 223, 130, 0.35);
 }
 
 .admin-dropzone-icon {
-  color: #10b981;
+  color: var(--app-primary);
   margin-bottom: 2px;
 }
 
@@ -219,7 +217,7 @@
 }
 
 .admin-dropzone-accent {
-  color: #10b981;
+  color: var(--app-primary);
   font-weight: 600;
 }
 
@@ -302,7 +300,7 @@
 
 .admin-progress-fill {
   height: 100%;
-  background: #10b981;
+  background: var(--app-primary);
   transition: width 0.2s ease;
 }
 
@@ -323,10 +321,10 @@
   justify-content: center;
   gap: 8px;
   padding: 11px 16px;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid transparent;
-  background: #10b981;
-  color: #042f2e;
+  background: var(--app-primary);
+  color: var(--app-primary-text);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -334,7 +332,7 @@
 }
 
 .admin-upload-submit:hover:not(:disabled) {
-  background: #34d399;
+  background: var(--app-primary-hover);
 }
 
 .admin-upload-submit:disabled {
@@ -404,9 +402,9 @@
   width: 100%;
   height: 40px;
   padding: 0 12px 0 36px;
-  background: #071012;
+  background: #0c1015;
   border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 8px;
+  border-radius: 9999px !important;
   color: #f1f5f9;
   font-size: 13.5px;
   outline: none;
@@ -418,15 +416,15 @@
 }
 
 .admin-search-field:focus {
-  border-color: #10b981;
+  border-color: var(--app-primary);
 }
 
 .admin-type-filter {
   height: 40px;
   padding: 0 12px;
-  background: #071012;
+  background: #0c1015;
   border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 8px;
+  border-radius: 6px;
   color: #e2e8f0;
   font-size: 13.5px;
   outline: none;
@@ -590,7 +588,7 @@
   min-width: 150px;
   background: #0f1d20;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 4px;
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
   z-index: 30;
@@ -604,7 +602,7 @@
   padding: 8px 10px;
   background: none;
   border: none;
-  border-radius: 6px;
+  border-radius: 4px;
   color: #e2e8f0;
   font-size: 13px;
   cursor: pointer;
@@ -695,8 +693,7 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.72);
   display: grid;
   place-items: center;
   padding: 16px;
@@ -705,11 +702,11 @@
 
 .modal-dialog {
   width: 100%;
-  background: #0b1618;
+  background: var(--app-surface);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
+  border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
 }
 
 .modal-header {
