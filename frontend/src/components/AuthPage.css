@@ -23,47 +23,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 60px 40px;
+  padding: 48px 40px;
   font-family: var(--pw-exact-font);
   box-sizing: border-box;
   overflow-x: hidden;
-}
-
-/* Ambient green glow effects */
-.pw-exact-glow-green-right {
-  position: absolute;
-  top: 30%;
-  right: 8%;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(0, 223, 130, 0.12) 0%, rgba(0, 223, 130, 0) 70%);
-  filter: blur(80px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.pw-exact-glow-green-left {
-  position: absolute;
-  bottom: 5%;
-  left: 5%;
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(0, 223, 130, 0.08) 0%, rgba(0, 223, 130, 0) 70%);
-  filter: blur(90px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Constellation SVG Network in background */
-.pw-exact-constellation {
-  position: absolute;
-  top: 10%;
-  right: 0;
-  width: 650px;
-  height: 650px;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.85;
 }
 
 /* Main Two-Column Container */
@@ -75,7 +38,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 60px;
+  gap: 48px;
+  margin-block: auto;
 }
 
 .pw-exact-hero {
@@ -103,7 +67,7 @@
   width: 36px;
   height: 36px;
   border: 1.5px solid var(--pw-exact-primary);
-  border-radius: 9px;
+  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -113,8 +77,7 @@
 }
 
 .pw-exact-logo:hover .pw-exact-logo-icon {
-  box-shadow: 0 0 16px var(--pw-exact-primary-glow);
-  transform: scale(1.04);
+  background: rgba(0, 223, 130, 0.1);
 }
 
 .pw-exact-logo-text {
@@ -128,36 +91,36 @@
 .pw-exact-badge {
   display: inline-flex;
   align-items: center;
-  background: rgba(0, 223, 130, 0.08);
-  border: 1px solid rgba(0, 223, 130, 0.22);
+  background: transparent;
+  border: 0;
   color: var(--pw-exact-primary);
-  font-family: var(--pw-exact-font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  padding: 5px 12px;
-  border-radius: 20px;
-  margin-bottom: 22px;
+  font-family: var(--pw-exact-font);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  padding: 0;
+  border-radius: 0;
+  margin-bottom: 12px;
   width: fit-content;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 /* Giant Main Title */
 .pw-exact-title {
-  font-size: 3.4rem;
-  font-weight: 800;
+  font-size: 2.8rem;
+  font-weight: 600;
   color: #ffffff;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-  margin: 0 0 20px 0;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin: 0 0 14px 0;
 }
 
 /* Subtitle */
 .pw-exact-subtitle {
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: var(--pw-exact-text-muted);
-  line-height: 1.55;
-  margin: 0 0 32px 0;
+  line-height: 1.6;
+  margin: 0 0 22px 0;
   max-width: 440px;
 }
 
@@ -181,11 +144,10 @@
 }
 
 .pw-bullet-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
   background-color: var(--pw-exact-primary);
-  box-shadow: 0 0 8px var(--pw-exact-primary);
   flex-shrink: 0;
 }
 
@@ -198,27 +160,25 @@
 
 .pw-exact-card {
   width: 100%;
-  background: var(--pw-exact-card-bg);
-  border: 1px solid var(--pw-exact-border);
-  border-radius: 22px;
-  padding: 38px 34px 34px;
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  background: #10151c;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 30px 30px 28px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
   box-sizing: border-box;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 /* Card Header */
 .pw-exact-card-header {
-  text-align: center;
-  margin-bottom: 22px;
+  text-align: left;
+  margin-bottom: 18px;
 }
 
 .pw-exact-card-title {
-  font-size: 1.45rem;
-  font-weight: 700;
+  font-size: 1.35rem;
+  font-weight: 600;
   color: #ffffff;
   letter-spacing: -0.02em;
   margin: 0 0 6px 0;
@@ -238,10 +198,10 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: #171b26;
-  border: 1px solid #262e3d;
-  border-radius: 10px;
-  padding: 12px 16px;
+  background: #0c1015;
+  border: 1px solid #27313d;
+  border-radius: 6px;
+  padding: 11px 16px;
   color: #f0f6fc;
   font-size: 0.88rem;
   font-weight: 600;
@@ -252,8 +212,8 @@
 }
 
 .pw-exact-google-btn:hover:not(:disabled) {
-  background: #1e2433;
-  border-color: #3b4657;
+  background: #131a21;
+  border-color: #394652;
   color: #ffffff;
 }
 
@@ -278,10 +238,10 @@
 
 .pw-exact-divider-text {
   font-size: 0.68rem;
-  font-family: var(--pw-exact-font-mono);
-  font-weight: 700;
-  color: #555e6d;
-  letter-spacing: 0.1em;
+  font-family: var(--pw-exact-font);
+  font-weight: 500;
+  color: #788493;
+  letter-spacing: 0;
 }
 
 /* Alert Notices */
@@ -322,12 +282,12 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--pw-exact-font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: #717b8c;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--pw-exact-font);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #aab4c0;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .pw-exact-input-container {
@@ -341,7 +301,7 @@
   width: 100%;
   background: var(--pw-exact-input-bg);
   border: 1px solid #1e2432;
-  border-radius: 9px;
+  border-radius: 6px;
   color: #ffffff;
   font-size: 0.9rem;
   font-family: var(--pw-exact-font);
@@ -361,8 +321,8 @@
 
 .pw-exact-input:focus {
   border-color: var(--pw-exact-border-focus);
-  background: #080b0f;
-  box-shadow: 0 0 0 2px rgba(0, 223, 130, 0.18);
+  background: #0a0d13;
+  box-shadow: none;
 }
 
 /* Autofill override */
@@ -483,21 +443,19 @@
   background: var(--pw-exact-primary);
   color: #05140d;
   border: none;
-  border-radius: 10px;
-  padding: 13px 20px;
+  border-radius: 6px;
+  padding: 11px 20px;
   font-size: 0.95rem;
   font-weight: 700;
   font-family: var(--pw-exact-font);
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 18px rgba(0, 223, 130, 0.35);
-  margin-top: 4px;
+  transition: background-color 0.15s ease;
+  box-shadow: none;
+  margin-top: 6px;
 }
 
 .pw-exact-submit-btn:hover:not(:disabled) {
   background: var(--pw-exact-primary-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 24px rgba(0, 223, 130, 0.45);
 }
 
 .pw-exact-submit-btn:disabled {
@@ -540,7 +498,7 @@
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .pw-exact-auth-page {
     padding: 40px 20px;
   }

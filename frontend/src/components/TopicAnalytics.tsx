@@ -73,7 +73,7 @@ export function TopicAnalytics({ onPracticeTopic }: TopicAnalyticsProps) {
       <div className="analytics-hero">
         <h1>Topic Analytics</h1>
         <p className="analytics-intro">
-          Official G.C.E. O/L Science syllabus topics ranked by frequency, recency, and exam weight.
+          See which O/L Science topics have appeared most often in past papers.
         </p>
       </div>
 

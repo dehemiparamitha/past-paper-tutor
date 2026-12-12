@@ -166,10 +166,7 @@ export function ProfileSetup({ onComplete, isEditMode = false }: ProfileSetupPro
   }
 
   return (
-    <div className={`setup-screen step-${currentStep}`}>
-      {/* Background ambient glow */}
-      <div className="setup-screen-glow" aria-hidden="true" />
-
+    <div className="setup-screen">
       <div className="setup-modal-container">
         {/* Top Header */}
         <div className="setup-top-header">
