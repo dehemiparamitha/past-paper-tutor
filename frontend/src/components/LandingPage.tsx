@@ -111,8 +111,6 @@ export function LandingPage({ onGetStarted, onLogin }: LandingPageProps) {
 
   return (
     <div className="landing-wrapper">
-      <div className="landing-mesh-bg" />
-
       {/* header/navigation */}
       <header className="landing-container">
         <nav className="landing-navbar" aria-label="Main Navigation">
