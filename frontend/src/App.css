@@ -1087,6 +1087,10 @@ body {
     --chat-column-width: calc(100vw - 24px);
   }
 
+  .page.sidebar-closed {
+    padding-bottom: 88px;
+  }
+
   .hero {
     padding: 55px 0 24px;
   }
@@ -1130,6 +1134,10 @@ body {
     bottom: 10px;
   }
 
+  .page.sidebar-closed.chat-mode .composer {
+    bottom: 82px;
+  }
+
   .page.sidebar-open .composer,
   .page.sidebar-closed .composer {
     left: 50%;
@@ -1141,6 +1149,47 @@ body {
 
   .header-note {
     display: none;
+  }
+
+  .conversation-sidebar {
+    max-width: calc(100vw - 48px);
+    padding: 16px 14px;
+  }
+
+  .sidebar-resize-handle {
+    display: none;
+  }
+
+  .sidebar-rail {
+    top: auto;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: auto;
+    height: 58px;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 4px;
+    padding: 8px;
+    border: 1px solid var(--app-border);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  .rail-logo {
+    margin-bottom: 0;
+  }
+
+  .rail-divider {
+    width: 1px;
+    height: 28px;
+    margin: 0 2px;
+  }
+
+  .user-profile-dropdown.rail-dropdown {
+    right: 0;
+    bottom: calc(100% + 10px);
+    left: auto;
   }
 }
 
@@ -1558,15 +1607,24 @@ body {
   }
 
   .topic-row-btn {
-    align-items: flex-start;
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .topic-row-left {
     flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .topic-name {
+    flex-basis: 100%;
+    white-space: normal;
   }
 
   .topic-row-right {
+    width: 100%;
     gap: 6px;
+    justify-content: space-between;
   }
 
   .trend-chip {
@@ -2274,6 +2332,10 @@ body {
 @media (max-width: 600px) {
   .page.practice-mode {
     padding: 12px 0 24px;
+  }
+
+  .page.sidebar-closed.practice-mode {
+    padding-bottom: 88px;
   }
 
   .practice-generator-box {
