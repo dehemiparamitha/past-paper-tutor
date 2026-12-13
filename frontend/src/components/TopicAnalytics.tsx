@@ -73,7 +73,7 @@ export function TopicAnalytics({ onPracticeTopic }: TopicAnalyticsProps) {
       <div className="analytics-hero">
         <h1>Topic Analytics</h1>
         <p className="analytics-intro">
-          Official G.C.E. O/L Science syllabus topics ranked by frequency, recency, and exam weight.
+          See which O/L Science topics have appeared most often in past papers.
         </p>
       </div>
 
@@ -166,10 +166,10 @@ export function TopicAnalytics({ onPracticeTopic }: TopicAnalyticsProps) {
 
             const trendLabel =
               trend?.trend === 'rising'
-                ? '↑ Trending up'
+                ? 'Trending up'
                 : trend?.trend === 'declining'
-                  ? '↓ Declining'
-                  : '→ Stable'
+                  ? 'Declining'
+                  : 'Stable'
 
             const trendClass =
               trend?.trend === 'rising' ? 'rising' : trend?.trend === 'declining' ? 'declining' : 'stable'
@@ -251,7 +251,7 @@ export function TopicAnalytics({ onPracticeTopic }: TopicAnalyticsProps) {
                         className="topic-practice-button"
                         onClick={() => onPracticeTopic(item.topic, itemGrade)}
                       >
-                        Generate practice questions on {name} →
+                        Generate practice questions on {name}
                       </button>
                     </div>
                   </div>

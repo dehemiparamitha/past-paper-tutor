@@ -521,7 +521,7 @@ function App() {
   // Helper render for the authenticated main workspace (Chat, Analytics, Practice, Admin Documents)
   const renderAuthenticatedWorkspace = (tab: 'chat' | 'analytics' | 'practice' | 'admin-documents') => (
     <main
-      className={`page ${messages.length > 0 && tab === 'chat' ? 'chat-mode' : ''} ${tab === 'analytics' || tab === 'admin-documents' ? 'analytics-mode' : ''
+      className={`page ${messages.length > 0 && tab === 'chat' ? 'chat-mode' : ''} ${messages.length === 0 && tab === 'chat' ? 'chat-empty-mode' : ''} ${tab === 'analytics' || tab === 'admin-documents' ? 'analytics-mode' : ''
         } ${tab === 'practice' ? 'practice-mode' : ''} ${isSidebarOpen ? 'sidebar-open' : 'sidebar-closed'}`}
       style={{ '--sidebar-width': `${sidebarWidth}px` } as React.CSSProperties}
     >
@@ -667,7 +667,7 @@ function App() {
                 {user?.is_admin ? (
                   <div style={{ padding: '8px 12px', borderBottom: '1px solid var(--app-border)', marginBottom: 4 }}>
                     <div style={{ fontWeight: 600, fontSize: 13, color: 'var(--app-text)' }}>{user.full_name || 'Administrator'}</div>
-                    <div style={{ fontSize: 11, color: 'var(--app-primary)' }}>⚡ Admin Console</div>
+                    <div style={{ fontSize: 11, color: 'var(--app-primary)' }}>Admin Console</div>
                   </div>
                 ) : (
                   <>
@@ -870,7 +870,7 @@ function App() {
                 {user?.is_admin ? (
                   <div style={{ padding: '8px 12px', borderBottom: '1px solid var(--app-border)', marginBottom: 4 }}>
                     <div style={{ fontWeight: 600, fontSize: 13, color: 'var(--app-text)' }}>{user.full_name || 'Administrator'}</div>
-                    <div style={{ fontSize: 11, color: 'var(--app-primary)' }}>⚡ Admin Console</div>
+                    <div style={{ fontSize: 11, color: 'var(--app-primary)' }}>Admin Console</div>
                   </div>
                 ) : (
                   <>
@@ -932,7 +932,7 @@ function App() {
               <div className="user-badge-info">
                 <span className="user-badge-name">{user?.full_name || user?.email}</span>
                 <span className="user-badge-role">
-                  {user?.is_admin ? '⚡ Administrator' : `Grade ${user?.grade || 11} Student`}
+                  {user?.is_admin ? 'Administrator' : `Grade ${user?.grade || 11} Student`}
                 </span>
               </div>
               <span className={`user-badge-chevron ${isProfileMenuOpen ? 'open' : ''}`}>▲</span>

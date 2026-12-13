@@ -90,37 +90,6 @@ function EyeOffIcon() {
   )
 }
 
-function ConstellationBg() {
-  return (
-    <svg className="pw-exact-constellation" viewBox="0 0 600 600" fill="none" aria-hidden="true">
-      {/* Network lines */}
-      <line x1="420" y1="140" x2="520" y2="230" stroke="rgba(0, 223, 130, 0.22)" strokeWidth="1" />
-      <line x1="520" y1="230" x2="480" y2="380" stroke="rgba(0, 223, 130, 0.18)" strokeWidth="1" />
-      <line x1="480" y1="380" x2="560" y2="480" stroke="rgba(0, 223, 130, 0.22)" strokeWidth="1" />
-      <line x1="480" y1="380" x2="390" y2="460" stroke="rgba(0, 223, 130, 0.15)" strokeWidth="1" />
-      <line x1="390" y1="460" x2="440" y2="540" stroke="rgba(0, 223, 130, 0.12)" strokeWidth="1" />
-      <line x1="520" y1="230" x2="350" y2="280" stroke="rgba(0, 223, 130, 0.14)" strokeWidth="1" />
-      <line x1="420" y1="140" x2="320" y2="180" stroke="rgba(0, 223, 130, 0.15)" strokeWidth="1" />
-      <line x1="320" y1="180" x2="350" y2="280" stroke="rgba(0, 223, 130, 0.12)" strokeWidth="1" />
-      <line x1="350" y1="280" x2="390" y2="460" stroke="rgba(0, 223, 130, 0.16)" strokeWidth="1" />
-
-      {/* Node Dots */}
-      <circle cx="420" cy="140" r="3.5" fill="#00df82" />
-      <circle cx="520" cy="230" r="4.5" fill="#00df82" />
-      <circle cx="480" cy="380" r="3.5" fill="#00df82" />
-      <circle cx="560" cy="480" r="4.5" fill="#00df82" />
-      <circle cx="390" cy="460" r="3.5" fill="#00df82" />
-      <circle cx="440" cy="540" r="3" fill="#00df82" />
-      <circle cx="350" cy="280" r="3.5" fill="#00df82" />
-      <circle cx="320" cy="180" r="3" fill="#00df82" />
-
-      {/* Subtle secondary nodes */}
-      <circle cx="280" cy="360" r="2.5" fill="rgba(0, 223, 130, 0.5)" />
-      <circle cx="500" cy="100" r="2" fill="rgba(0, 223, 130, 0.4)" />
-    </svg>
-  )
-}
-
 export function AuthPage({ initialTab = 'login', onBack, onComplete, onModeChange }: AuthPageProps) {
   const { loginWithGoogle, loginWithEmail, registerWithEmail } = useAuth()
   const navigate = useNavigate()
@@ -235,11 +204,6 @@ export function AuthPage({ initialTab = 'login', onBack, onComplete, onModeChang
 
   return (
     <div className="pw-exact-auth-page">
-      {/* Background ambient lighting and network graphic */}
-      <div className="pw-exact-glow-green-right" />
-      <div className="pw-exact-glow-green-left" />
-      <ConstellationBg />
-
       {/* Main Container */}
       <div className="pw-exact-container">
 
@@ -261,7 +225,7 @@ export function AuthPage({ initialTab = 'login', onBack, onComplete, onModeChang
 
           {/* Badge */}
           <div className="pw-exact-badge">
-            <span>{mode === 'login' ? 'WELCOME BACK' : 'GET STARTED'}</span>
+            <span>{mode === 'login' ? 'Welcome back' : 'Get started'}</span>
           </div>
 
           {/* Giant Headline */}
@@ -274,9 +238,9 @@ export function AuthPage({ initialTab = 'login', onBack, onComplete, onModeChang
               </>
             ) : (
               <>
-                Master<br />
-                your exams<br />
-                with AI.
+                Make revision<br />
+                a little<br />
+                easier.
               </>
             )}
           </h1>
@@ -284,23 +248,23 @@ export function AuthPage({ initialTab = 'login', onBack, onComplete, onModeChang
           {/* Subtitle */}
           <p className="pw-exact-subtitle">
             {mode === 'login'
-              ? 'Log back in to access your past papers, AI tutor sessions, and study analytics.'
-              : 'Create your free student account to access past paper marking schemes and personalized AI tutoring.'}
+              ? 'Pick up your past-paper practice and study notes where you left off.'
+              : 'Create an account to work through past papers, marking schemes, and focused practice.'}
           </p>
 
           {/* Value Bullet Points */}
           <ul className="pw-exact-bullets">
             <li>
               <span className="pw-bullet-dot" />
-              <span>AI-powered paper summaries</span>
+              <span>Explanations based on past papers</span>
             </li>
             <li>
               <span className="pw-bullet-dot" />
-              <span>Smart study analytics dashboard</span>
+              <span>Topics that come up often</span>
             </li>
             <li>
               <span className="pw-bullet-dot" />
-              <span>Personalized AI tutor sessions</span>
+              <span>Practice questions for your revision</span>
             </li>
           </ul>
 
@@ -353,7 +317,7 @@ export function AuthPage({ initialTab = 'login', onBack, onComplete, onModeChang
                 <div className="pw-exact-field">
                   <label htmlFor="exact-full-name" className="pw-exact-label">
                     <UserLabelIcon />
-                    <span>FULL NAME</span>
+                    <span>Full name</span>
                   </label>
                   <input
                     id="exact-full-name"
@@ -371,7 +335,7 @@ export function AuthPage({ initialTab = 'login', onBack, onComplete, onModeChang
               <div className="pw-exact-field">
                 <label htmlFor="exact-email" className="pw-exact-label">
                   <MailLabelIcon />
-                  <span>EMAIL ADDRESS</span>
+                  <span>Email address</span>
                 </label>
                 <input
                   id="exact-email"
@@ -388,7 +352,7 @@ export function AuthPage({ initialTab = 'login', onBack, onComplete, onModeChang
               <div className="pw-exact-field">
                 <label htmlFor="exact-password" className="pw-exact-label">
                   <LockLabelIcon />
-                  <span>PASSWORD</span>
+                  <span>Password</span>
                 </label>
                 <div className="pw-exact-input-container">
                   <input
@@ -418,7 +382,7 @@ export function AuthPage({ initialTab = 'login', onBack, onComplete, onModeChang
                 <div className="pw-exact-field">
                   <label htmlFor="exact-confirm-password" className="pw-exact-label">
                     <LockLabelIcon />
-                    <span>CONFIRM PASSWORD</span>
+                    <span>Confirm password</span>
                   </label>
                   <div className="pw-exact-input-container">
                     <input

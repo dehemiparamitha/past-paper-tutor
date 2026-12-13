@@ -166,10 +166,7 @@ export function ProfileSetup({ onComplete, isEditMode = false }: ProfileSetupPro
   }
 
   return (
-    <div className={`setup-screen step-${currentStep}`}>
-      {/* Background ambient glow */}
-      <div className="setup-screen-glow" aria-hidden="true" />
-
+    <div className="setup-screen">
       <div className="setup-modal-container">
         {/* Top Header */}
         <div className="setup-top-header">
@@ -188,7 +185,7 @@ export function ProfileSetup({ onComplete, isEditMode = false }: ProfileSetupPro
             onClick={isEditMode ? onComplete : handleSaveAndContinueLater}
             disabled={saving}
           >
-            {isEditMode ? '← Back to App' : 'Save & continue later'}
+            {isEditMode ? 'Back to App' : 'Save & continue later'}
           </button>
         </div>
 
@@ -279,7 +276,7 @@ export function ProfileSetup({ onComplete, isEditMode = false }: ProfileSetupPro
                 Skip for now
               </button>
               <button type="submit" className="setup-continue-btn">
-                Continue →
+                Continue
               </button>
             </div>
           </form>
@@ -318,10 +315,10 @@ export function ProfileSetup({ onComplete, isEditMode = false }: ProfileSetupPro
 
             <div className="setup-footer">
               <button type="button" className="setup-back-btn" onClick={handleBack}>
-                ← Back
+                Back
               </button>
               <button type="button" className="setup-continue-btn" onClick={handleNext}>
-                Continue →
+                Continue
               </button>
             </div>
           </div>
@@ -363,10 +360,10 @@ export function ProfileSetup({ onComplete, isEditMode = false }: ProfileSetupPro
 
             <div className="setup-footer">
               <button type="button" className="setup-back-btn" onClick={handleBack}>
-                ← Back
+                Back
               </button>
               <button type="button" className="setup-continue-btn" onClick={handleNext}>
-                Continue →
+                Continue
               </button>
             </div>
           </div>
@@ -403,10 +400,10 @@ export function ProfileSetup({ onComplete, isEditMode = false }: ProfileSetupPro
 
             <div className="setup-footer">
               <button type="button" className="setup-back-btn" onClick={handleBack}>
-                ← Back
+                Back
               </button>
               <button type="button" className="setup-continue-btn" onClick={handleNext}>
-                Continue →
+                Continue
               </button>
             </div>
           </div>
@@ -480,10 +477,10 @@ export function ProfileSetup({ onComplete, isEditMode = false }: ProfileSetupPro
 
             <div className="setup-footer">
               <button type="button" className="setup-back-btn" onClick={handleBack}>
-                ← Back
+                Back
               </button>
               <button type="button" className="setup-continue-btn" onClick={handleNext}>
-                Continue →
+                Continue
               </button>
             </div>
           </div>
@@ -527,7 +524,7 @@ export function ProfileSetup({ onComplete, isEditMode = false }: ProfileSetupPro
                 onClick={handleBack}
                 disabled={saving}
               >
-                ← Back
+                Back
               </button>
               <button
                 type="button"
@@ -535,7 +532,7 @@ export function ProfileSetup({ onComplete, isEditMode = false }: ProfileSetupPro
                 onClick={handleFinalSubmit}
                 disabled={saving}
               >
-                {saving ? 'Saving…' : isEditMode ? 'Save Changes →' : 'Start Learning →'}
+                {saving ? 'Saving…' : isEditMode ? 'Save Changes' : 'Start Learning'}
               </button>
             </div>
           </div>
