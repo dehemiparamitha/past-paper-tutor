@@ -270,13 +270,10 @@ body {
 }
 
 .chat-empty-mode .composer button {
-  width: auto;
-  min-width: 48px;
+  width: 34px;
   height: 34px;
-  flex: 0 0 auto;
-  padding: 0 10px;
-  border-radius: 8px;
-  font-size: 12px;
+  flex: 0 0 34px;
+  border-radius: 50%;
 }
 
 .chat-empty-mode .composer button:disabled {
@@ -1038,15 +1035,13 @@ body {
 }
 
 .composer button {
-  width: auto;
-  min-width: 48px;
+  width: 32px;
   height: 32px;
-  padding: 0 10px;
   border: 0;
   border-radius: 7px;
   background: var(--app-primary);
   color: var(--app-primary-text);
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1;
   display: grid;

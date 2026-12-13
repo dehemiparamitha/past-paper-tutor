@@ -575,7 +575,7 @@ function App() {
                 rows={1}
               />
               <button type="submit" disabled={!question.trim() || isLoading} aria-label="Send question">
-                Send
+                ↑
               </button>
             </form>
             <p className="composer-footnote">Answers are generated from verified past papers in the syllabus database</p>
