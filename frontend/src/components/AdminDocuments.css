@@ -224,7 +224,7 @@
 .admin-dropzone-hint {
   margin: 0;
   font-size: 12px;
-  color: #64748b;
+  color: var(--app-text-dim);
 }
 
 .admin-selected-file {
@@ -336,8 +336,8 @@
 }
 
 .admin-upload-submit:disabled {
-  background: #1b2f31;
-  color: #64748b;
+  background: #253537;
+  color: #b1becb;
   border-color: rgba(255, 255, 255, 0.06);
   cursor: not-allowed;
 }
@@ -345,7 +345,7 @@
 .admin-upload-footnote {
   margin: -4px 0 0 0;
   font-size: 12px;
-  color: #64748b;
+  color: var(--app-text-dim);
 }
 
 /* Right Card: Uploaded Documents List */
@@ -394,7 +394,7 @@
   left: 12px;
   top: 50%;
   transform: translateY(-50%);
-  color: #64748b;
+  color: var(--app-text-muted);
   pointer-events: none;
 }
 
@@ -412,7 +412,7 @@
 }
 
 .admin-search-field::placeholder {
-  color: #64748b;
+  color: var(--app-text-muted);
 }
 
 .admin-search-field:focus {
@@ -440,7 +440,7 @@
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.06em;
-  color: #64748b;
+  color: var(--app-text-muted);
 }
 
 .admin-list-subhead span:last-child {
@@ -510,7 +510,7 @@
 
 .admin-doc-subline {
   font-size: 12px;
-  color: #64748b;
+  color: var(--app-text-dim);
 }
 
 .admin-doc-actions {
@@ -628,7 +628,7 @@
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  color: #64748b;
+  color: var(--app-text-muted);
 }
 
 .admin-empty-title {
@@ -655,7 +655,7 @@
 
 .admin-showing-text {
   font-size: 12.5px;
-  color: #64748b;
+  color: var(--app-text-muted);
 }
 
 .admin-pager {

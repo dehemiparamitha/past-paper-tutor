@@ -112,7 +112,7 @@
 .setup-step-counter {
   font-size: 0.72rem;
   font-weight: 600;
-  color: #6e7681;
+  color: var(--app-text-muted);
 }
 
 /* 6-segment Progress Bar */
@@ -197,7 +197,7 @@
 .setup-field-optional {
   font-size: 0.72rem;
   font-weight: 400;
-  color: #6e7681;
+  color: var(--app-text-muted);
 }
 
 .setup-input-container {
@@ -229,7 +229,7 @@
 }
 
 .setup-text-input::placeholder {
-  color: #484f58;
+  color: var(--app-text-muted);
 }
 
 .setup-select-input {
@@ -251,9 +251,10 @@
 }
 
 .setup-select-chevron {
-  color: #6e7681;
+  color: var(--app-text-muted);
   pointer-events: none;
-  font-size: 10px;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 /* Selection Cards (Exam / Grade) */

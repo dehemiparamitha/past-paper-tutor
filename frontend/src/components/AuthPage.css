@@ -8,8 +8,8 @@
   --pw-exact-primary-hover: #00ff95;
   --pw-exact-primary-glow: rgba(0, 223, 130, 0.35);
   --pw-exact-text-white: #ffffff;
-  --pw-exact-text-muted: #8b949e;
-  --pw-exact-text-dim: #5c6470;
+  --pw-exact-text-muted: #a1adba;
+  --pw-exact-text-dim: #94a3b8;
   --pw-exact-font: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --pw-exact-font-mono: 'Space Grotesk', ui-monospace, SFMono-Regular, monospace;
 }
@@ -240,7 +240,7 @@
   font-size: 0.68rem;
   font-family: var(--pw-exact-font);
   font-weight: 500;
-  color: #788493;
+  color: var(--pw-exact-text-muted);
   letter-spacing: 0;
 }
 
@@ -316,7 +316,7 @@
 }
 
 .pw-exact-input::placeholder {
-  color: #475366;
+  color: var(--pw-exact-text-dim);
 }
 
 .pw-exact-input:focus {
@@ -342,7 +342,7 @@
   right: 12px;
   background: transparent;
   border: none;
-  color: #5c6470;
+  color: var(--pw-exact-text-muted);
   cursor: pointer;
   padding: 4px;
   display: flex;

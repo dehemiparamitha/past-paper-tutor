@@ -11,8 +11,8 @@
   --app-primary-glow:  rgba(0, 223, 130, 0.25);
   --app-primary-text:  #05140d;
   --app-text-main:     #f0f6fc;
-  --app-text-muted:    #8b949e;
-  --app-text-dim:      #5c6675;
+  --app-text-muted:    #a1adba;
+  --app-text-dim:      #94a3b8;
   --app-radius-sm:     6px;
   --app-radius-md:     10px;
   --app-radius-full:   9999px;
@@ -147,7 +147,7 @@ body {
 }
 
 .header-note {
-  color: #687586;
+  color: var(--app-text-muted);
   font-size: 11px;
 }
 
@@ -1070,7 +1070,7 @@ body {
 }
 
 .footer {
-  color: #495463;
+  color: var(--app-text-dim);
   font-size: 10.5px;
   text-align: center;
   padding-top: 25px;
@@ -1208,7 +1208,7 @@ body {
 .search-field svg {
   width: 15px;
   height: 15px;
-  stroke: #6f7c8d;
+  stroke: var(--app-text-muted);
   fill: none;
   stroke-width: 1.8;
   stroke-linecap: round;
@@ -1225,13 +1225,13 @@ body {
 }
 
 .search-field input::placeholder {
-  color: #5d6c7e;
+  color: var(--app-text-muted);
 }
 
 .clear-search-btn {
   background: transparent;
   border: none;
-  color: #6f7c8d;
+  color: var(--app-text-muted);
   font-size: 14px;
   cursor: pointer;
   padding: 0 2px;
@@ -1306,6 +1306,11 @@ body {
 
 .topic-row-btn:hover {
   background: rgba(255, 255, 255, 0.025);
+}
+
+.topic-row-btn:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: -2px;
 }
 
 .topic-row-left {
@@ -1415,13 +1420,28 @@ body {
 }
 
 .trend-chip.stable {
-  color: #5d6c7e;
+  color: var(--app-text-muted);
 }
 
 .expand-chevron {
-  color: #4a5668;
-  font-size: 11px;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--app-text-muted);
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
   user-select: none;
+}
+
+.topic-row-btn:hover .expand-chevron,
+.topic-row-btn:focus-visible .expand-chevron,
+.topic-item.expanded .expand-chevron {
+  background: rgba(0, 223, 130, 0.12);
+  color: var(--app-primary);
 }
 
 /* Expanded detail panel */
@@ -1514,7 +1534,7 @@ body {
 .analytics-empty-wrap {
   text-align: center;
   padding: 40px 0;
-  color: #6f7c8d;
+  color: var(--app-text-muted);
   font-size: 15px;
 }
 
@@ -1606,7 +1626,7 @@ body {
 .practice-back-link {
   background: none;
   border: none;
-  color: #6f7d8e;
+  color: var(--app-text-muted);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -1848,7 +1868,7 @@ body {
 }
 
 .practice-footnote {
-  color: #556272;
+  color: var(--app-text-dim);
   font-size: 12.5px;
   margin: 0;
   text-align: left;
