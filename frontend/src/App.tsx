@@ -575,7 +575,7 @@ function App() {
                 rows={1}
               />
               <button type="submit" disabled={!question.trim() || isLoading} aria-label="Send question">
-                ↑
+                Send
               </button>
             </form>
             <p className="composer-footnote">Answers are generated from verified past papers in the syllabus database</p>
@@ -667,7 +667,7 @@ function App() {
                 {user?.is_admin ? (
                   <div style={{ padding: '8px 12px', borderBottom: '1px solid var(--app-border)', marginBottom: 4 }}>
                     <div style={{ fontWeight: 600, fontSize: 13, color: 'var(--app-text)' }}>{user.full_name || 'Administrator'}</div>
-                    <div style={{ fontSize: 11, color: 'var(--app-primary)' }}>⚡ Admin Console</div>
+                    <div style={{ fontSize: 11, color: 'var(--app-primary)' }}>Admin Console</div>
                   </div>
                 ) : (
                   <>
@@ -870,7 +870,7 @@ function App() {
                 {user?.is_admin ? (
                   <div style={{ padding: '8px 12px', borderBottom: '1px solid var(--app-border)', marginBottom: 4 }}>
                     <div style={{ fontWeight: 600, fontSize: 13, color: 'var(--app-text)' }}>{user.full_name || 'Administrator'}</div>
-                    <div style={{ fontSize: 11, color: 'var(--app-primary)' }}>⚡ Admin Console</div>
+                    <div style={{ fontSize: 11, color: 'var(--app-primary)' }}>Admin Console</div>
                   </div>
                 ) : (
                   <>
@@ -932,7 +932,7 @@ function App() {
               <div className="user-badge-info">
                 <span className="user-badge-name">{user?.full_name || user?.email}</span>
                 <span className="user-badge-role">
-                  {user?.is_admin ? '⚡ Administrator' : `Grade ${user?.grade || 11} Student`}
+                  {user?.is_admin ? 'Administrator' : `Grade ${user?.grade || 11} Student`}
                 </span>
               </div>
               <span className={`user-badge-chevron ${isProfileMenuOpen ? 'open' : ''}`}>▲</span>

@@ -196,7 +196,7 @@ export function PracticeGenerator({
       <section className="practice-header">
         {onBackToAnalytics && (
           <button type="button" className="practice-back-link" onClick={onBackToAnalytics}>
-            ← Back to Analytics
+            Back to Analytics
           </button>
         )}
         <h1>Practice</h1>
@@ -341,7 +341,7 @@ export function PracticeGenerator({
                 <span className="practice-spinner" /> Generating Questions...
               </span>
             ) : (
-              <span>✨ Generate Practice</span>
+              <span>Generate Practice</span>
             )}
           </button>
 
