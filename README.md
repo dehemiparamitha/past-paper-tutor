@@ -1,18 +1,16 @@
 # Paperwise — GCE O/L Science Past Paper AI Tutor
 
-Paperwise is a full-stack Retrieval-Augmented Generation (RAG) study assistant built for Sri Lankan GCE O/L Science students. It lets students ask questions grounded in official past papers, textbooks, and marking schemes, explore high-yield syllabus topics, and generate practice questions with AI-assisted grading.
+Paperwise is an AI-powered learning platform designed to students make better use of past examination papers and educational resources.
+
+Unlike general-purpose AI chat applications , where students typically need to upload past papers and relevant materials to get document-specific answers, Paperwise provides an integrated knowledge base of past papers, marking schemes, and lecture notes. Students can directly search for past paper questions, explore similar questions, get context-aware answers, and generate topic-based practice questions without repeatedly uploading documents.
 
 ---
 
-## Demo Video
 
-> **To embed your video on GitHub:** Edit `README.md` directly on GitHub and drag-and-drop your `.mp4` / `.mov` recording here — GitHub will automatically upload and render an inline video player.  
-> Alternatively, replace the placeholder below with a link to your hosted video (YouTube / Google Drive / Loom):
 
-<!-- Replace this comment with your GitHub-uploaded video URL or YouTube link -->
-```text
-[Watch Paperwise Demo Video](https://your-video-link-here)
-```
+https://github.com/user-attachments/assets/0d428daa-b143-4958-a03d-ff9c70273bfc
+
+
 
 ---
 
